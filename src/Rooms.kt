@@ -20,7 +20,7 @@ abstract class RoomScene : Scene() {
         val roomExits = getRoomExits()
         // Common room layout
         text(roomName) {
-            position(width / 2, 50)
+            position(50, 50)
             scale(1.5)
             color = Colors.PURPLE
             alignment = TextAlignment.CENTER

@@ -14,7 +14,7 @@ import korlibs.korge.view.onClick
 import korlibs.math.geom.*
 import korlibs.math.interpolation.*
 
-suspend fun main() = Korge(windowSize = Size(800, 600), backgroundColor = Colors["#2b2b2b"]) {
+suspend fun main() = Korge(virtualSize = Size(600, 800), backgroundColor = Colors["#2b2b2b"], scaleAnchor = Anchor.MIDDLE_CENTER, scaleMode = ScaleMode.SHOW_ALL, clipBorders = false) {
     val sceneContainer = sceneContainer()
     sceneContainer.changeTo { TitleScene() }
 }
@@ -23,7 +23,8 @@ class TitleScene : Scene() {
     override suspend fun SContainer.sceneMain() {
         // Game title
         text("MY TEXT ADVENTURE") {
-            position(400, 200)
+
+            position(views.virtualWidth / 2 , views.virtualHeight / 10)
             scale(2.0) // Alternative to fontSize
             color = Colors.WHITE
             alignment = TextAlignment.CENTER
@@ -31,10 +32,11 @@ class TitleScene : Scene() {
 
         // Start game button
         uiButton("START GAME") {
-            position(300, 300)
+            position((views.virtualWidth / 2) - (size.width /2), (views.virtualHeight / 10) * 9 )
             onClick {
                 sceneContainer.changeTo{ GameScene() }
             }
+
         }
     }
 }
@@ -56,7 +58,7 @@ class GameScene : Scene() {
 
         // Add some interactivity
         uiButton("Room 1") {
-            position(300, 300)
+            position((views.virtualWidth / 2) - (size.width /2), (views.virtualHeight / 10) * 9 )
             onClick {
                 sceneContainer.changeTo{ RoomOne() }
             }
