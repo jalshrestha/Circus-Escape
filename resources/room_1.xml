@@ -1,0 +1,99 @@
+<resources>
+    <string name="dialogue_start">
+        Until…
+
+        “Hello.”
+
+        “Who are you?”
+
+        A voice said.
+
+        “Are you awake?”
+
+        Awake?
+
+        You must have passed out before.
+
+        You’re not quite sure how long you’ve been out, but it can’t have been for too long judging by the lasting pain from your encounter with the ringmaster.
+
+        What worries you the most, however, is the fact that you still can’t see…
+
+        “Are you new around here?”
+
+        “A new performer?”
+
+        “It’s been quite a while since we had one of those.”
+    </string>
+
+
+    <string name="dialogue_A">
+        “Who am I?”
+
+        “Well I’m just a crow.”
+    </string>
+
+
+    <string name="dialogue_AA">
+        “My feathers are white.”
+
+        “Only freaks are welcome here and doesn’t that constitute me as one?”
+    </string>
+    <string name="dialogue_B">
+        “A cage.”
+
+        “Just like me, you’re trapped in this awful place.”
+    </string>
+    <string name="dialogue_C">
+        “Oh?”
+
+        “Do you not realize what’s happened to you?”
+
+        The white crow said with genuine curiosity.
+
+        “You’ve been blindfolded.”
+
+        “And only a key will give you what you want.”
+    </string>
+    <string name="dialogue_D">
+        “Certainly not easily, if that's what you’re asking.”
+
+        “I can help you if you want, but I require something in exchange.”
+    </string>
+    <string name="dialogue_E">
+        “Freedom.”
+
+        “You want to leave don’t you?”
+
+        “Well, all you need to do is bring me along.”
+
+        “A bird is no good left in a cage, no matter how strange they may be.”
+
+        “I can act as your eyes, but you have to take me with you.”
+
+        “Deal?”
+    </string>
+    <string name="dialogue_F">
+        The place you’re currently trapped in is a wooden cage, and judging by the pristine state of the wood, the bars seem far too tough to simply kick in.
+
+        Your hands and feet are chained loosely to the wall which allows you to move just enough to move around your tiny prison.
+
+        In the desolate area you now find yourself in, a couple of things can be seen. To your right sits broken pieces of wood, most likely torn from the cage’s walls by a previous resident.
+
+        To your left sits a bird cage, to which a white crow sits within its bounds.
+
+        And lastly, just beyond the cage bars, a key can be seen, hanging limply across an old hook on a wall.
+    </string>
+
+    <string name="dialogue_Z"></string>
+    <string name="option_startA">Who are you?</string>
+    <string name="option_startB">Where am I?</string>
+    <string name="option_startC">Why can’t I see anything?</string>
+    <string name="option_AA">Why are you here?”</string>
+    <string name="option_D">How do I get out?</string>
+    <string name="option_E">What?</string>
+    <string name="option_F">Deal</string>
+    <string name="option_AA">Why are you here?”</string>
+
+
+
+</resources>

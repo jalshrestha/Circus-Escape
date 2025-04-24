@@ -4,19 +4,25 @@ import korlibs.korge.ui.*
 import korlibs.korge.view.*
 import korlibs.image.color.*
 import korlibs.image.text.*
+import korlibs.io.serialization.xml.*
 import korlibs.korge.input.*
+import korlibs.korge.resources.*
 import korlibs.korge.scene.*
 import korlibs.korge.view.onClick
+import korlibs.logger.*
 import korlibs.math.geom.*
 
 // Base class for all rooms
 abstract class RoomScene : Scene() {
-    abstract val roomDescription: String
+    abstract var roomDescription: String
     abstract val roomName: String
+    abstract val roomNumber: Int
     open val roomItems: List<String> = emptyList()
     open fun getRoomExits(): Map<String, suspend () -> Unit> = emptyMap()
-
     override suspend fun SContainer.sceneMain() {
+
+        val dialogue : Dialogue = Dialogue.create(roomNumber)
+        roomDescription = dialogue.textBody
         val roomExits = getRoomExits()
         // Common room layout
         text(roomName) {
@@ -56,10 +62,10 @@ abstract class RoomScene : Scene() {
 
 // Concrete room implementations
 class RoomOne : RoomScene() {
+
     override val roomName = "Room One"
-    override val roomDescription = """
-        Add Description
-    """.trimIndent()
+    override val roomNumber: Int = 1
+    override var roomDescription: String = "Dummy"
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "North" to { sceneContainer.changeTo{ RoomTwo() } }
     )
@@ -67,9 +73,10 @@ class RoomOne : RoomScene() {
 
 class RoomTwo : RoomScene() {
     override val roomName = "Room Two"
-    override val roomDescription = """
+    override var roomDescription = """
         Add Description
     """.trimIndent()
+    override val roomNumber: Int = 2
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "North" to { sceneContainer.changeTo{ RoomNine() } },
         "West" to { sceneContainer.changeTo{ RoomThree() } },
@@ -77,9 +84,10 @@ class RoomTwo : RoomScene() {
 }
 class RoomThree : RoomScene() {
     override val roomName = "Room Three"
-    override val roomDescription = """
+    override var roomDescription = """
         Add Description
     """.trimIndent()
+    override val roomNumber: Int = 3
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "South" to { sceneContainer.changeTo{ RoomTwelve() } },
         "West" to { sceneContainer.changeTo{ RoomFour() } },
@@ -87,18 +95,20 @@ class RoomThree : RoomScene() {
 }
 class RoomFour : RoomScene() {
     override val roomName = "Room Four"
-    override val roomDescription = """
+    override var roomDescription = """
         Add Description
     """.trimIndent()
+    override val roomNumber: Int = 4
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "North" to { sceneContainer.changeTo{ RoomFive() } },
     )
 }
 class RoomFive : RoomScene() {
     override val roomName = "Room Five"
-    override val roomDescription = """
+    override var roomDescription = """
         Add Description
     """.trimIndent()
+    override val roomNumber: Int = 5
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "North" to { sceneContainer.changeTo{ RoomSix() } },
         "West" to { sceneContainer.changeTo{ RoomEleven() } },
@@ -107,9 +117,10 @@ class RoomFive : RoomScene() {
 }
 class RoomSix : RoomScene() {
     override val roomName = "Room Six"
-    override val roomDescription = """
+    override var roomDescription = """
         Add Description
     """.trimIndent()
+    override val roomNumber: Int = 6
 //    override val roomExits = mapOf(
 //        "North" to { sceneContainer.changeTo{ DarkCaveEntrance() } },
 //        "East" to { sceneContainer.changeTo{ RiverBank() } }
@@ -117,18 +128,20 @@ class RoomSix : RoomScene() {
 }
 class RoomSeven : RoomScene() {
     override val roomName = "Room Seven"
-    override val roomDescription = """
+    override var roomDescription = """
         Add Description
     """.trimIndent()
+    override val roomNumber: Int = 7
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "East" to { sceneContainer.changeTo{ RoomSeven() } },
     )
 }
 class RoomEight : RoomScene() {
     override val roomName = "Room Eight"
-    override val roomDescription = """
+    override var roomDescription = """
         Add Description
     """.trimIndent()
+    override val roomNumber: Int = 8
 //    override val roomExits = mapOf(
 //        "North" to { sceneContainer.changeTo{ DarkCaveEntrance() } },
 //        "East" to { sceneContainer.changeTo{ RiverBank() } }
@@ -136,9 +149,10 @@ class RoomEight : RoomScene() {
 }
 class RoomNine : RoomScene() {
     override val roomName = "Room Nine"
-    override val roomDescription = """
+    override var roomDescription = """
         Add Description
     """.trimIndent()
+    override val roomNumber: Int = 9
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "East" to { sceneContainer.changeTo{ RoomEight() } },
         "South" to { sceneContainer.changeTo{ RoomThirteen() } },
@@ -146,9 +160,10 @@ class RoomNine : RoomScene() {
 }
 class RoomTen : RoomScene() {
     override val roomName = "Room Ten"
-    override val roomDescription = """
+    override var roomDescription = """
         Add Description
     """.trimIndent()
+    override val roomNumber: Int = 10
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "Exit" to { sceneContainer.changeTo{ RoomEight() } }, // final area, win?
     )
@@ -157,29 +172,33 @@ class RoomTen : RoomScene() {
 
 class RoomEleven : RoomScene() {
     override val roomName = "Room Eleven"
-    override val roomDescription = """
+    override var roomDescription = """
         Add Description
     """.trimIndent()
+    override val roomNumber: Int = 11
 
 }
 
 class RoomTwelve : RoomScene() {
     override val roomName = "Room Twelve"
-    override val roomDescription = """
+    override var roomDescription = """
         Add Description
     """.trimIndent()
+    override val roomNumber: Int = 12
 
 }
 class RoomThirteen : RoomScene() {
     override val roomName = "Room Thirteen"
-    override val roomDescription = """
+    override var roomDescription = """
         Add Description
     """.trimIndent()
+    override val roomNumber: Int = 13
 
 }
 class RoomFourteen : RoomScene() {
     override val roomName = "Room Fourteen"
-    override val roomDescription = """
+    override var roomDescription = """
         Add Description
     """.trimIndent()
+    override val roomNumber: Int = 14
 }
