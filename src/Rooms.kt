@@ -28,6 +28,7 @@ abstract class RoomScene : Scene() {
         roomDialogue.changeText(roomDialogue.optionTexts.get(buttonClicked).next)
         roomText.text = roomDialogue.textBody
 
+        //Disabling buttons when the code is
         for (i in 0 .. dialogueButtons.size - 1)
         {
             if (i > roomDialogue.optionTexts.size - 1)
@@ -69,8 +70,6 @@ abstract class RoomScene : Scene() {
                 color = Colors["#ADD8E6"]
             }
         }
-
-
 
         val buttonNewSpace = (width-(UIButton.DEFAULT_SIZE.width*roomDialogue.optionTexts.size))/(roomDialogue.optionTexts.size+2)
         var buttonNewX = buttonNewSpace

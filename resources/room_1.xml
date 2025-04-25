@@ -74,57 +74,82 @@
             “Just like me, you’re trapped in this awful place.”
         </dialogue>
         <option>
-            <string></string>
+            <string>Who are you?</string>
+            <target>A</target>
+        </option>
+        <option>
+            <string>Why can’t I see anything?</string>
+            <target>C</target>
         </option>
 
     </B>
-    <dialogue_C>
-        “Oh?”
+    <C>
+        <dialogue>
+            “Oh?”
 
-        “Do you not realize what’s happened to you?”
+            “Do you not realize what’s happened to you?”
 
-        The white crow said with genuine curiosity.
+            The white crow said with genuine curiosity.
 
-        “You’ve been blindfolded.”
+            “You’ve been blindfolded.”
 
-        “And only a key will give you what you want.”
-    </dialogue_C>
-    <dialogue_D>
-        “Certainly not easily, if that's what you’re asking.”
+            “And only a key will give you what you want.”
+        </dialogue>
+        <options>
+            <string></string>
+            <target></target>
+        </options>
+    </C>
+    <D>
+        <dialogue>
+            “Certainly not easily, if that's what you’re asking.”
 
-        “I can help you if you want, but I require something in exchange.”
-    </dialogue_D>
-    <dialogue_E>
-        “Freedom.”
+            “I can help you if you want, but I require something in exchange.”
+        </dialogue>
 
-        “You want to leave don’t you?”
+        <options>
+            <string></string>
+            <target></target>
+        </options>
+    </D>
+    <E>
+        <dialogue>
+            “Freedom.”
 
-        “Well, all you need to do is bring me along.”
+            “You want to leave don’t you?”
 
-        “A bird is no good left in a cage, no matter how strange they may be.”
+            “Well, all you need to do is bring me along.”
 
-        “I can act as your eyes, but you have to take me with you.”
+            “A bird is no good left in a cage, no matter how strange they may be.”
 
-        “Deal?”
-    </dialogue_E>
-    <dialogue_F>
-        The place you’re currently trapped in is a wooden cage, and judging by the pristine state of the wood, the bars seem far too tough to simply kick in.
+            “I can act as your eyes, but you have to take me with you.”
 
-        Your hands and feet are chained loosely to the wall which allows you to move just enough to move around your tiny prison.
+            “Deal?”
+        </dialogue>
+        <options>
+            <string></string>
+            <target></target>
+        </options>
+    </E>
 
-        In the desolate area you now find yourself in, a couple of things can be seen. To your right sits broken pieces of wood, most likely torn from the cage’s walls by a previous resident.
+    <F>
+        <dialogue>
+            The place you’re currently trapped in is a wooden cage, and judging by the pristine state of the wood, the bars seem far too tough to simply kick in.
 
-        To your left sits a bird cage, to which a white crow sits within its bounds.
+            Your hands and feet are chained loosely to the wall which allows you to move just enough to move around your tiny prison.
 
-        And lastly, just beyond the cage bars, a key can be seen, hanging limply across an old hook on a wall.
-    </dialogue_F>
+            In the desolate area you now find yourself in, a couple of things can be seen. To your right sits broken pieces of wood, most likely torn from the cage’s walls by a previous resident.
 
-    <string name="dialogue_Z"></string>
+            To your left sits a bird cage, to which a white crow sits within its bounds.
 
-    <option_AA>Why are you here?”</option_AA>
-    <option_D>How do I get out?</option_D>
-    <option_E>What?</option_E>
-    <option_F>Deal</option_F>
+            And lastly, just beyond the cage bars, a key can be seen, hanging limply across an old hook on a wall.
+        </dialogue>
+        <options>
+            <string></string>
+            <target></target>
+        </options>
+    </F>
+
 
 
 
