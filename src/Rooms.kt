@@ -19,6 +19,7 @@ abstract class RoomScene : Scene() {
     abstract val roomXmlString : String
     open val roomItems: List<String> = emptyList()
     open fun getRoomExits(): Map<String, suspend () -> Unit> = emptyMap()
+    
     override suspend fun SContainer.sceneMain() {
 
         val dialogue : Dialogue = Dialogue.create(roomXmlString)
@@ -32,7 +33,7 @@ abstract class RoomScene : Scene() {
             alignment = TextAlignment.CENTER
         }
 
-        text(roomDescription) {
+        var description = text(roomDescription) {
             position(50, 100)
             color = Colors.WHITE
             alignment = TextAlignment.CENTER
@@ -43,6 +44,25 @@ abstract class RoomScene : Scene() {
                 position(50, 180)
                 color = Colors["#ADD8E6"]
             }
+        }
+
+
+
+        val buttonNewSpace = (width-(UIButton.DEFAULT_SIZE.width*dialogue.optionTexts.size))/(dialogue.optionTexts.size+2)
+        var buttonNewX = buttonNewSpace
+
+        for (option : DialogueOption in dialogue.optionTexts)
+        {
+            uiButton(option.text) {
+
+                position( buttonNewX, 300)
+                onClick {
+                    dialogue.changeText(option.next)
+                    println(dialogue.textBody)
+                    description.text = dialogue.textBody
+                }
+            }
+            buttonNewX += (UIButton.DEFAULT_SIZE.width+buttonNewSpace)
         }
 
         val buttonSpace = (width-(UIButton.DEFAULT_SIZE.width*roomExits.size))/(roomExits.size+2)

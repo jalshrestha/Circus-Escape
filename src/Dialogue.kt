@@ -31,10 +31,12 @@ class Dialogue(
             root.file = file
             for (option : Xml in file.child("start")!!.children("option"))
             {
+                println(option.child("string")!!.text)
+                println(option.child("target")!!.text)
                 root.addOption(DialogueOption(option.child("string")!!.text, option.child("target")!!.text))
             }
             return root
-            
+
         }
     }
 }

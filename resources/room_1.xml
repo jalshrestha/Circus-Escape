@@ -45,19 +45,40 @@
 
             “Well I’m just a crow.”
         </dialogue>
-
+        <option>
+            <string>Why are you here?</string>
+            <target>AA</target>
+        </option>
     </A>
 
-    <dialogue_AA>
-        “My feathers are white.”
+    <AA>
+        <dialogue>
+            “My feathers are white.”
 
-        “Only freaks are welcome here and doesn’t that constitute me as one?”
-    </dialogue_AA>
-    <dialogue_B>
-        “A cage.”
+            “Only freaks are welcome here and doesn’t that constitute me as one?”
+        </dialogue>
+        <option>
+            <string>Where am I?</string>
+            <target>B</target>
+        </option>
+        <option>
+            <string>Why can’t I see anything?</string>
+            <target>C</target>
+        </option>
 
-        “Just like me, you’re trapped in this awful place.”
-    </dialogue_B>
+    </AA>
+
+    <B>
+        <dialogue>
+            “A cage.”
+
+            “Just like me, you’re trapped in this awful place.”
+        </dialogue>
+        <option>
+            <string></string>
+        </option>
+
+    </B>
     <dialogue_C>
         “Oh?”
 
