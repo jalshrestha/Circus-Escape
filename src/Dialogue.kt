@@ -3,34 +3,44 @@ import korlibs.io.serialization.xml.*
 
 
 class Dialogue(
-    val textBody: String, ) {
+    var textBody: String, ) {
     val optionTexts: ArrayList<DialogueOption> = ArrayList<DialogueOption>()
+    lateinit var file : Xml
     val enable = true
     fun addOption( option : DialogueOption)
     {
         optionTexts.add(option)
     }
 
+    fun changeText(nextString : String)
+    {
+        textBody = file.child(nextString)?.child("dialogue")!!.text
+        optionTexts.clear()
+        for (option : Xml in file.child(nextString)!!.children("option"))
+        {
+            addOption(DialogueOption(option.child("string")!!.text, option.child("target")!!.text))
+        }
+
+    }
     companion object Factory {
-        suspend fun create(roomNumber : Int): Dialogue {
+        suspend fun create(roomXml : String): Dialogue {
 
-            when (roomNumber) {
-                1 -> {
-                    val file: Xml = resourcesVfs["room_1.xml"].readXml()
-                    println("Testing Testing!")
-                    println(file.child("String")!!.text)
-                    val root: Dialogue = Dialogue(file.child("String")!!.text)
-                    return root
-                }
 
+            val file = resourcesVfs[roomXml].readXml()
+            val root: Dialogue = Dialogue(file.child("start")?.child("dialogue")!!.text)
+            root.file = file
+            for (option : Xml in file.child("start")!!.children("option"))
+            {
+                root.addOption(DialogueOption(option.child("string")!!.text, option.child("target")!!.text))
             }
-            return Dialogue("")
+            return root
+            
         }
     }
 }
 
 class DialogueOption(
     val text: String,
-    val next: Dialogue
+    val next: String
 )
 
