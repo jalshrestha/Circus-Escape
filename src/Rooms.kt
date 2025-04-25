@@ -19,7 +19,7 @@ abstract class RoomScene : Scene() {
     abstract val roomXmlString : String
     open val roomItems: List<String> = emptyList()
     open fun getRoomExits(): Map<String, suspend () -> Unit> = emptyMap()
-    
+
     override suspend fun SContainer.sceneMain() {
 
         val dialogue : Dialogue = Dialogue.create(roomXmlString)
@@ -58,7 +58,6 @@ abstract class RoomScene : Scene() {
                 position( buttonNewX, 300)
                 onClick {
                     dialogue.changeText(option.next)
-                    println(dialogue.textBody)
                     description.text = dialogue.textBody
                 }
             }
