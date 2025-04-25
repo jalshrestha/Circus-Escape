@@ -17,13 +17,36 @@ abstract class RoomScene : Scene() {
     abstract var roomDescription: String
     abstract val roomName: String
     abstract val roomXmlString : String
+    lateinit var roomDialogue : Dialogue
+    lateinit var roomText: Text
+    var dialogueButtons : ArrayList<UIButton> = ArrayList<UIButton>()
     open val roomItems: List<String> = emptyList()
     open fun getRoomExits(): Map<String, suspend () -> Unit> = emptyMap()
 
+    fun updateDialogue(buttonClicked : Int)
+    {
+        roomDialogue.changeText(roomDialogue.optionTexts.get(buttonClicked).next)
+        roomText.text = roomDialogue.textBody
+
+        for (i in 0 .. dialogueButtons.size - 1)
+        {
+            if (i > roomDialogue.optionTexts.size - 1)
+            {
+                dialogueButtons.get(i).enabled = false
+                dialogueButtons.get(i).visible = false
+            }
+            else
+            {
+                dialogueButtons.get(i).text = roomDialogue.optionTexts.get(i).text
+            }
+        }
+    }
+
+
     override suspend fun SContainer.sceneMain() {
 
-        val dialogue : Dialogue = Dialogue.create(roomXmlString)
-        roomDescription = dialogue.textBody
+        roomDialogue  = Dialogue.create(roomXmlString)
+        roomDescription = roomDialogue.textBody
         val roomExits = getRoomExits()
         // Common room layout
         text(roomName) {
@@ -33,7 +56,8 @@ abstract class RoomScene : Scene() {
             alignment = TextAlignment.CENTER
         }
 
-        var description = text(roomDescription) {
+
+        roomText = text(roomDescription) {
             position(50, 100)
             color = Colors.WHITE
             alignment = TextAlignment.CENTER
@@ -48,22 +72,54 @@ abstract class RoomScene : Scene() {
 
 
 
-        val buttonNewSpace = (width-(UIButton.DEFAULT_SIZE.width*dialogue.optionTexts.size))/(dialogue.optionTexts.size+2)
+        val buttonNewSpace = (width-(UIButton.DEFAULT_SIZE.width*roomDialogue.optionTexts.size))/(roomDialogue.optionTexts.size+2)
         var buttonNewX = buttonNewSpace
 
-        for (option : DialogueOption in dialogue.optionTexts)
+        for (i in 0 .. 2 )
         {
-            uiButton(option.text) {
+            var button : UIButton
+            if(roomDialogue.optionTexts.size > i) //If there exists a current dialogue option
+            {
+                button = uiButton(roomDialogue.optionTexts.get(i).text) {
 
-                position( buttonNewX, 300)
-                onClick {
-                    dialogue.changeText(option.next)
-                    description.text = dialogue.textBody
+                    position( buttonNewX, 300)
+                    onClick {
+                        updateDialogue(i)
+                    }
                 }
             }
+
+            else
+            {
+                button = uiButton("Dummy") {
+
+                    position( buttonNewX, 300)
+                    onClick {
+                        updateDialogue(i)
+                    }
+                }
+            }
+
+            dialogueButtons.add(button)
             buttonNewX += (UIButton.DEFAULT_SIZE.width+buttonNewSpace)
         }
 
+        /*
+        for (option : DialogueOption in roomDialogue.optionTexts)
+        {
+            var button = uiButton(option.text) {
+
+                position( buttonNewX, 300)
+                onClick {
+                    updateDialogue()
+                }
+            }
+            dialogueButtons.add(button)
+
+            buttonNewX += (UIButton.DEFAULT_SIZE.width+buttonNewSpace)
+        }
+        */
+        //updateScene()
         val buttonSpace = (width-(UIButton.DEFAULT_SIZE.width*roomExits.size))/(roomExits.size+2)
         var buttonX = buttonSpace
         roomExits.forEach { (direction, action) ->

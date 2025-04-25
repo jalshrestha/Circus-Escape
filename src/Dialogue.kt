@@ -18,6 +18,7 @@ class Dialogue(
         optionTexts.clear()
         for (option : Xml in file.child(nextString)!!.children("option"))
         {
+            println(option.child("target")!!.text)
             addOption(DialogueOption(option.child("string")!!.text, option.child("target")!!.text))
         }
 
