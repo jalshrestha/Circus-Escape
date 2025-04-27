@@ -1,0 +1,105 @@
+<resources>
+    <start>
+        <dialogue>
+            The room is circular, with a door in each of the cardinal directions.
+
+            It connects everything as the main hall.
+
+            There should be an exit here, but nothing is anywhere to be seen. It's a concerning realization, but there is no time for that.
+
+            For now you should prioritize removing your blindfold.
+
+            To the west does sit a locked door, however. It seems to be another closet, perhaps it could be opened with a key.
+
+            To the east sits the main room. The sounds of the show from earlier are gone, so you can only assume it ended.
+
+            You can make out chatter from outside the circus’s walls so you can only hope the performers have left for now.
+
+            If there is a key it must be in that room, so we’ll need to unlock it.
+
+            Do you want to leave or try and unlock a door?
+
+        </dialogue>
+        <option>
+            <string>Leave</string>
+            <target>A</target>
+        </option>
+        <option>
+            <string>Unlock West Door</string>
+            <target>B</target>
+        </option>
+        <option>
+            <string>Unlock East Door</string>
+            <target>C</target>
+        </option>
+    </start>
+
+
+
+    <A>
+        <dialogue>
+            Which direction do you want to go in?
+
+        </dialogue>
+        <option>
+            <string>Move North</string>
+            <target>north</target>
+        </option>
+        <option>
+            <string>Move South</string>
+            <target>south</target>
+        </option>
+    </A>
+
+
+
+    <B>
+        <dialogue>
+            The door is pretty old. With enough force you may be able to break it open.
+
+            You pull out the stake from before and smash it down onto the handle.
+
+            After a few hits it gives in.
+
+            It breaks the door's lock allowing you to slide the door open.
+
+            Sitting inside is a collection of broken parts.
+
+            This must be it, the place where the Marionette’s leg is held.
+
+            You shuffle through many different ones, letting the Crow inspect each, until you find what you can only assume is the right one.
+
+            Its coloration matches, which is the best you can hope for in this tense situation.
+
+            You retrieve the leg and exit.
+
+            What do you want to do next?
+
+        </dialogue>
+        <option>
+            <string>Leave</string>
+            <target>A</target>
+        </option>
+        <option>
+            <string>Unlock East Door</string>
+            <target>C</target>
+        </option>
+    </B>
+
+
+
+    <C>
+        <dialogue>
+            With a click of the key the door opens.
+
+            You enter the main room.
+
+        </dialogue>
+        <option>
+            <string>Enter</string>
+            <target>east</target>
+        </option>
+    </C>
+
+
+</resources>

@@ -1,0 +1,48 @@
+<resources>
+    <start>
+        <dialogue>
+            “S-so you’ve r-returned.”
+
+            “Indeed we have.”
+
+            “Y-you have my leg I p-presume?”
+
+            “And what if we didn’t?”
+
+            “N-no y-you have to ha-”
+
+            “Don’t worry, oh broken one. We retrieved it. Calm down before I grow too bored of you.”
+
+            “R-right…”
+
+            The Marionette grabbed the leg and stuck it back on the amputated leg. It seemed to repair itself in seconds. A strange sight to see.
+
+            With that, the Marionette stood for the first time since we met it. Even with its body still in disrepair it seemed stable enough.
+
+            “Well we must be off.”
+
+            “W-WAIT!” The Marionette shrieked annoyingly.
+
+            “I-I can h-help.”
+
+            “Oh?”
+
+            “B-bring me with y-you. I-I’m s-sure I can b-be of service.”
+
+            “Hmm…”
+
+            “Fine, but you will not speak a word unless spoken to.”
+
+            “R-right…”
+
+            Exit room?
+
+        </dialogue>
+        <option>
+            <string>Exit</string>
+            <target>north</target>
+        </option>
+    </start>
+
+
+</resources>

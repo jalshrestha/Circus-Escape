@@ -1,0 +1,34 @@
+<resources>
+    <start>
+        <dialogue>
+            The room appears to be a backstage area for the main stage.
+
+            You can faintly hear the sounds of an audience and performance, so you can only assume everyone is too busy on stage to worry about their glorified storage closet.
+
+            It brings you some peace that you seem to be safe from the performers for now.
+
+            Looking around the room a few items of note can be seen, but nothing to help you in your current situation.
+
+            Items such as sound equipment and props for the show sit. Rings, ropes, pins, even a few magic trick items like cards lay around haphazardly.
+
+            There’s even a small desk in the corner, holding a mirror for last minute makeup checks.
+
+            No keys or other items that could potentially fix your eyes.
+
+            You can only go forward or back.
+
+            Which direction do you want to go?
+
+        </dialogue>
+        <option>
+            <string>Move North</string>
+            <target>north</target>
+        </option>
+        <option>
+            <string>Move South</string>
+            <target>south</target>
+        </option>
+    </start>
+
+
+</resources>
