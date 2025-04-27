@@ -23,6 +23,9 @@ abstract class RoomScene : Scene() {
     lateinit var roomDialogue : Dialogue
     lateinit var roomText: Text
     var dialogueButtons : ArrayList<UIButton> = ArrayList<UIButton>()
+
+    var roomTransitionButtons : ArrayList<UIButton> = ArrayList<UIButton>()
+
     open val roomItems: List<String> = emptyList()
     open fun getRoomExits(): Map<String, suspend () -> Unit> = emptyMap()
     
@@ -49,6 +52,47 @@ abstract class RoomScene : Scene() {
         }
     }
 
+    fun updateDialogue(buttonClicked : Int)
+    {
+        if(roomDialogue.optionTexts.get(buttonClicked).next == "End")
+        {
+            for (button in dialogueButtons)
+            {
+                button.enabled = false
+                button.visible = false
+            }
+            for (button in roomTransitionButtons)
+            {
+                button.updateState()
+                button.enabled = true
+                button.visible = true
+            }
+            roomText.text = "Where do you want to move?"
+        }
+        else{
+            roomDialogue.changeText(roomDialogue.optionTexts.get(buttonClicked).next)
+            roomText.text = roomDialogue.textBody
+
+            //Disabling buttons when the code is
+            for (i in 0 .. dialogueButtons.size - 1)
+            {
+                if (i > roomDialogue.optionTexts.size - 1)
+                {
+                    dialogueButtons.get(i).enabled = false
+                    dialogueButtons.get(i).visible = false
+                }
+                else
+                {
+                    dialogueButtons.get(i).text = roomDialogue.optionTexts.get(i).text
+                    dialogueButtons.get(i).enabled = true
+                    dialogueButtons.get(i).visible = true
+                }
+            }
+        }
+
+    }
+
+
     override suspend fun SContainer.sceneMain() {
 
         roomDialogue  = Dialogue.create(roomXmlString)
@@ -62,8 +106,10 @@ abstract class RoomScene : Scene() {
             alignment = TextAlignment.CENTER
         }
 
+
         // Add inventory button to each room
         addInventoryButton(sceneContainer.stage)
+
 
         roomText = text(roomDescription) {
             position(50, 100)
@@ -112,33 +158,65 @@ abstract class RoomScene : Scene() {
             dialogueButtons.add(button)
             buttonNewX += (UIButton.DEFAULT_SIZE.width+buttonNewSpace)
         }
+        var button : UIButton
+        val buttonNewSpace = (width-(UIButton.DEFAULT_SIZE.width*roomDialogue.optionTexts.size))/(roomDialogue.optionTexts.size+2)
+        var buttonNewX = buttonNewSpace
 
-        /*
-        for (option : DialogueOption in roomDialogue.optionTexts)
+        for (i in 0 .. 2 )
         {
-            var button = uiButton(option.text) {
 
-                position( buttonNewX, 300)
-                onClick {
-                    updateDialogue()
+            if(roomDialogue.optionTexts.size > i) //If there exists a current dialogue option
+            {
+                button = uiButton(roomDialogue.optionTexts.get(i).text) {
+
+                    position( buttonNewX, 300)
+                    onClick {
+                        updateDialogue(i)
+                    }
                 }
             }
-            dialogueButtons.add(button)
 
+            else
+            {
+                button = uiButton("Dummy") {
+
+                    position( buttonNewX, 300)
+                    onClick {
+                        updateDialogue(i)
+                    }
+                }
+            }
+
+            dialogueButtons.add(button)
             buttonNewX += (UIButton.DEFAULT_SIZE.width+buttonNewSpace)
         }
-        */
+
+        for (i in 0 .. dialogueButtons.size - 1) {
+            if (i > roomDialogue.optionTexts.size - 1) {
+                dialogueButtons.get(i).enabled = false
+                dialogueButtons.get(i).visible = false
+            } else {
+                dialogueButtons.get(i).text = roomDialogue.optionTexts.get(i).text
+                dialogueButtons.get(i).enabled = true
+                dialogueButtons.get(i).visible = true
+            }
+        }
+
+
         //updateScene()
         val buttonSpace = (width-(UIButton.DEFAULT_SIZE.width*roomExits.size))/(roomExits.size+2)
         var buttonX = buttonSpace
         roomExits.forEach { (direction, action) ->
-            uiButton("Go $direction") {
-
+             button = uiButton("Go $direction") {
+                visible = false
+                enabled = false
                 position( buttonX, 400)
                 onClick {
                     action() // This is now properly suspended
                 }
+
             }
+            roomTransitionButtons.add(button)
             buttonX += (UIButton.DEFAULT_SIZE.width+buttonSpace)
         }
 
@@ -153,6 +231,7 @@ class RoomOne : RoomScene() {
     override val roomName = "Room One"
     override val roomXmlString = "room_1.xml"
     override var roomDescription: String = "Dummy"
+
     // Add room items
     override val roomItems = listOf("Red Potion")
     
@@ -166,6 +245,7 @@ class RoomOne : RoomScene() {
         )
     }
     
+
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "North" to { sceneContainer.changeTo{ RoomTwo() } }
     )
@@ -177,6 +257,7 @@ class RoomTwo : RoomScene() {
         Add Description
     """.trimIndent()
     override val roomXmlString = "room_1.xml"
+
     // Add room items
     override val roomItems = listOf("Book")
     
@@ -190,6 +271,7 @@ class RoomTwo : RoomScene() {
         )
     }
     
+
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "North" to { sceneContainer.changeTo{ RoomNine() } },
         "West" to { sceneContainer.changeTo{ RoomThree() } },
@@ -202,6 +284,7 @@ class RoomThree : RoomScene() {
         Add Description
     """.trimIndent()
     override val roomXmlString = "room_1.xml"
+
     // Add room items
     override val roomItems = listOf("Green Potion")
     
@@ -238,6 +321,7 @@ class RoomFive : RoomScene() {
         Add Description
     """.trimIndent()
     override val roomXmlString = "room_1.xml"
+
     // Add hammer to room items
     override val roomItems = listOf("Hammer")
     
