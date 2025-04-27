@@ -1,0 +1,272 @@
+<resources>
+    <start>
+        <dialogue>
+            You’ve been traveling for a long time.
+
+            You’re not quite sure how long anymore, but you can’t stop now.
+
+            You left for one reason and one reason only: to find where you belong.
+
+            You can’t stop moving until you do.
+
+            You’ve seen many places, and many places have welcomed you with open arms, but nowhere has felt quite right.
+
+            So you travel onward wondering where your feet will take you next.
+
+        </dialogue>
+        <option>
+            <string>Next</string>
+            <target>A</target>
+        </option>
+    </start>
+
+
+
+    <A>
+        <dialogue>
+            And after years and years here you are now. In a small village with no name to itself.
+
+            And it is in this no name place that you have now found somewhere to rest your weary body.
+
+            After days of travel you needed a break.
+
+            But even the smallest of breaks can lead to boredom.
+
+            When a goal no longer sits in front of you it's hard to find what to do next.
+
+            The poster in your hands gives you pause.
+
+            Perhaps this is it.
+
+            A nice reprieve from your travels.
+
+            A traveling circus.
+
+            You’re sure it's bound to be quite the show.
+
+        </dialogue>
+        <option>
+            <string>Next</string>
+            <target>B</target>
+        </option>
+    </A>
+
+
+
+    <B>
+        <dialogue>
+            The circus curtains sit in front of you, and in front of them sits a black cat on a barrel.
+
+            The cat wears a collar that almost looks like a chain.
+
+            “Are you here for the circus?”
+
+            The cat wondered.
+
+        </dialogue>
+        <option>
+            <string>Where else would I be heading?</string>
+            <target>C</target>
+        </option>
+        <option>
+            <string>Just passing by…</string>
+            <target>C</target>
+        </option>
+        <option>
+            <string>What’s it to you?</string>
+            <target>C</target>
+        </option>
+    </B>
+
+
+
+    <C>
+        <dialogue>
+            “Hmmm… judging by that response I really doubt you know what you’re in for.”
+
+            The cat teased.
+
+            “Are you perhaps a traveler?”
+
+            “If you are, I’d be very careful if I were you.”
+
+            “You may not be able to leave once you step inside…”
+
+        </dialogue>
+        <option>
+            <string>Stop messing with me</string>
+            <target>D</target>
+        </option>
+        <option>
+            <string>Is there a reason?</string>
+            <target>D</target>
+        </option>
+    </C>
+
+
+
+    <D>
+        <dialogue>
+            “You’re quite the funny fellow.”
+
+            “Do you think a freak like myself would lie to you?”
+
+            “Where would the reason be in that?”
+
+            “This is simply a friendly warning to a kindred spirit.”
+
+            “Do not go inside.”
+
+            The cat’s previous teasing tone dissipated in favor of seriousness. You don’t believe it's silly warning, but… you also can’t help but feel a weight under those words.
+
+            The cat wanders off, leaving you with one choice.
+
+        </dialogue>
+        <option>
+            <string>Go Inside</string>
+            <target>E</target>
+        </option>
+    </D>
+
+
+
+    <E>
+        <dialogue>
+            You’re not sure why, but…
+
+            It was never really a choice.
+
+            You always wanted this.
+
+            And you would see it through.
+
+            Just something in your gut… told you, you had to.
+
+        </dialogue>
+        <option>
+            <string>Next</string>
+            <target>F</target>
+        </option>
+    </E>
+
+
+
+    <F>
+        <dialogue>
+            “Why hello there.”
+
+            “What brings you to my circus, strange traveler?”
+
+        </dialogue>
+        <option>
+            <string>I wanted to see the show?</string>
+            <target>G</target>
+        </option>
+        <option>
+            <string>I was bored</string>
+            <target>G</target>
+        </option>
+    </F>
+
+
+
+    <G>
+        <dialogue>
+            “Curiosity is it?”
+
+            “No… I think it's much more.”
+
+            “You may not see it sir, but I do.”
+
+            “Now let me ask you this…”
+
+            “What do you want in life?”
+
+        </dialogue>
+        <option>
+            <string>To find a purpose</string>
+            <target>H</target>
+        </option>
+        <option>
+            <string>To find a place where I belong</string>
+            <target>H</target>
+        </option>
+        <option>
+            <string>To see what's out there</string>
+            <target>H</target>
+        </option>
+    </G>
+
+
+
+    <H>
+        <dialogue>
+            “Hmm… I see, I see.”
+
+            “You're a vagabond, is it?”
+
+            “You have no home, or place to go, you just wander.”
+
+            “But you don’t want that anymore.”
+
+            “You know…”
+
+            “You're not all that different from myself.”
+
+            “You see I was looking for a purpose too.”
+
+            “It can be so lonely, not having a reason to live.”
+
+            “You see so many with their reasons, leaving you alone to be nothing but a creation made on a whim.”
+
+            “I wasn’t made to be anything. Perhaps that's why I’m here now.”
+
+            “And perhaps that's why you’re here now too.”
+
+            “To create your purpose.”
+
+            “Well, no need to search anymore.”
+
+            “Don’t worry.”
+
+            “No, I have the perfect one for you.”
+
+            “Please,”
+
+            “Join my circus.”
+
+        </dialogue>
+        <option>
+            <string>Yes</string>
+            <target>I</target>
+        </option>
+        <option>
+            <string>Yes</string>
+            <target>I</target>
+        </option>
+        <option>
+            <string>Yes</string>
+            <target>I</target>
+        </option>
+    </H>
+
+
+    <I>
+        <dialogue>
+            There was no room to refuse.
+
+            You hear a click, as a heavy weight clamps over your temples. The pain is so immense, it becomes hard to think.
+
+            “Welcome to the Time Enders Circus, the show that never ends.”
+
+            Everything disappears leaving you alone to drift into unconsciousness.
+
+        </dialogue>
+        <option>
+            <string>Next</string>
+            <target>north</target>
+        </option>
+    </I>
+
+
+</resources>
