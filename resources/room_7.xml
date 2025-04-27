@@ -1,0 +1,66 @@
+<resources>
+    <start>
+        <dialogue>
+            You step into another hallway.
+
+            There are posters lining the walls. The posters are old promotional flyers for previous shows.
+
+            Judging by the amount of them being haphazardly displayed you can only assume this show has not only been around for a long time, but has traveled far and wide.
+
+            If that's the case you’re a bit surprised you haven’t heard of them sooner.
+
+            To the side you also see a door.
+
+            Jostling the doorknob, it seems to be locked.
+
+            The handle is metal, so the stake and saw won’t help you here. You’ll need a different item.
+
+        </dialogue>
+        <option>
+            <string>Leave</string>
+            <target>A</target>
+        </option>
+        <option>
+            <string>Open door</string>
+            <target>B</target>
+        </option>
+    </start>
+
+
+
+    <A>
+        <dialogue>
+            Which direction do you want to go?
+
+        </dialogue>
+        <option>
+            <string>Move West</string>
+            <target>west</target>
+        </option>
+        <option>
+            <string>Move East</string>
+            <target>east</target>
+        </option>
+    </A>
+
+
+
+    <B>
+        <dialogue>
+            “M-maybe I-I can be o-of some use.”
+
+            The Marionette raised its arm to point at a small hole next to the door. Its too narrow and jagged for a living creature to enter in without being damaged, but you suppose a Marionette could.
+
+            You hold the Marionette up to the hole. You can hear it crawl around.
+
+            For a moment there is silence, before a distinct click could be heard. Soon the door creaked open.
+
+        </dialogue>
+        <option>
+            <string>Next</string>
+            <target>south</target>
+        </option>
+    </B>
+
+
+</resources>

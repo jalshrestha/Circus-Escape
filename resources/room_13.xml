@@ -1,0 +1,37 @@
+<resources>
+    <start>
+        <dialogue>
+            Entering the room you see a key hanging on a hook in the corner.
+
+            Retrieve key?
+
+        </dialogue>
+        <option>
+            <string>Yes</string>
+            <target>A</target>
+        </option>
+        <option>
+            <string>No</string>
+            <target>north</target>
+        </option>
+    </start>
+
+
+
+    <A>
+        <dialogue>
+            You grab the key.
+
+            You should be able to enter the main room now.
+
+            This should be your chance to unlock your binds.
+
+        </dialogue>
+        <option>
+            <string>Go back</string>
+            <target>north</target>
+        </option>
+    </A>
+
+
+</resources>
