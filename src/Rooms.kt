@@ -20,27 +20,47 @@ abstract class RoomScene : Scene() {
     lateinit var roomDialogue : Dialogue
     lateinit var roomText: Text
     var dialogueButtons : ArrayList<UIButton> = ArrayList<UIButton>()
+    var roomTransitionButtons : ArrayList<UIButton> = ArrayList<UIButton>()
     open val roomItems: List<String> = emptyList()
     open fun getRoomExits(): Map<String, suspend () -> Unit> = emptyMap()
 
     fun updateDialogue(buttonClicked : Int)
     {
-        roomDialogue.changeText(roomDialogue.optionTexts.get(buttonClicked).next)
-        roomText.text = roomDialogue.textBody
-
-        //Disabling buttons when the code is
-        for (i in 0 .. dialogueButtons.size - 1)
+        if(roomDialogue.optionTexts.get(buttonClicked).next == "End")
         {
-            if (i > roomDialogue.optionTexts.size - 1)
+            for (button in dialogueButtons)
             {
-                dialogueButtons.get(i).enabled = false
-                dialogueButtons.get(i).visible = false
+                button.enabled = false
+                button.visible = false
             }
-            else
+            for (button in roomTransitionButtons)
             {
-                dialogueButtons.get(i).text = roomDialogue.optionTexts.get(i).text
+                button.enabled = true
+                button.visible = true
+            }
+            roomText.text = "Where do you want to move?"
+        }
+        else{
+            roomDialogue.changeText(roomDialogue.optionTexts.get(buttonClicked).next)
+            roomText.text = roomDialogue.textBody
+
+            //Disabling buttons when the code is
+            for (i in 0 .. dialogueButtons.size - 1)
+            {
+                if (i > roomDialogue.optionTexts.size - 1)
+                {
+                    dialogueButtons.get(i).enabled = false
+                    dialogueButtons.get(i).visible = false
+                }
+                else
+                {
+                    dialogueButtons.get(i).text = roomDialogue.optionTexts.get(i).text
+                    dialogueButtons.get(i).enabled = true
+                    dialogueButtons.get(i).visible = true
+                }
             }
         }
+
     }
 
 
@@ -70,13 +90,13 @@ abstract class RoomScene : Scene() {
                 color = Colors["#ADD8E6"]
             }
         }
-
+        var button : UIButton
         val buttonNewSpace = (width-(UIButton.DEFAULT_SIZE.width*roomDialogue.optionTexts.size))/(roomDialogue.optionTexts.size+2)
         var buttonNewX = buttonNewSpace
 
         for (i in 0 .. 2 )
         {
-            var button : UIButton
+
             if(roomDialogue.optionTexts.size > i) //If there exists a current dialogue option
             {
                 button = uiButton(roomDialogue.optionTexts.get(i).text) {
@@ -122,13 +142,16 @@ abstract class RoomScene : Scene() {
         val buttonSpace = (width-(UIButton.DEFAULT_SIZE.width*roomExits.size))/(roomExits.size+2)
         var buttonX = buttonSpace
         roomExits.forEach { (direction, action) ->
-            uiButton("Go $direction") {
-
+             button = uiButton("Go $direction") {
+                visible = false
+                enabled = false
                 position( buttonX, 400)
                 onClick {
                     action() // This is now properly suspended
                 }
+
             }
+            roomTransitionButtons.add(button)
             buttonX += (UIButton.DEFAULT_SIZE.width+buttonSpace)
         }
     }
