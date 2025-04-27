@@ -32,25 +32,7 @@ abstract class RoomScene : Scene() {
     // New method for custom room initialization - to be overridden in subclasses
     open suspend fun SContainer.customInit() {}
 
-    fun updateDialogue(buttonClicked : Int)
-    {
-        roomDialogue.changeText(roomDialogue.optionTexts.get(buttonClicked).next)
-        roomText.text = roomDialogue.textBody
 
-        //Disabling buttons when the code is
-        for (i in 0 .. dialogueButtons.size - 1)
-        {
-            if (i > roomDialogue.optionTexts.size - 1)
-            {
-                dialogueButtons.get(i).enabled = false
-                dialogueButtons.get(i).visible = false
-            }
-            else
-            {
-                dialogueButtons.get(i).text = roomDialogue.optionTexts.get(i).text
-            }
-        }
-    }
 
     fun updateDialogue(buttonClicked : Int)
     {
@@ -127,37 +109,7 @@ abstract class RoomScene : Scene() {
             // We don't need to display item icons here - they will be collectible items
         }
 
-        val buttonNewSpace = (width-(UIButton.DEFAULT_SIZE.width*roomDialogue.optionTexts.size))/(roomDialogue.optionTexts.size+2)
-        var buttonNewX = buttonNewSpace
 
-        for (i in 0 .. 2 )
-        {
-            var button : UIButton
-            if(roomDialogue.optionTexts.size > i) //If there exists a current dialogue option
-            {
-                button = uiButton(roomDialogue.optionTexts.get(i).text) {
-
-                    position( buttonNewX, 300)
-                    onClick {
-                        updateDialogue(i)
-                    }
-                }
-            }
-
-            else
-            {
-                button = uiButton("Dummy") {
-
-                    position( buttonNewX, 300)
-                    onClick {
-                        updateDialogue(i)
-                    }
-                }
-            }
-
-            dialogueButtons.add(button)
-            buttonNewX += (UIButton.DEFAULT_SIZE.width+buttonNewSpace)
-        }
         var button : UIButton
         val buttonNewSpace = (width-(UIButton.DEFAULT_SIZE.width*roomDialogue.optionTexts.size))/(roomDialogue.optionTexts.size+2)
         var buttonNewX = buttonNewSpace
