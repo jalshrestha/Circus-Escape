@@ -99,6 +99,7 @@
 
         </dialogue>
         <option>
+
             <string>How do I get out?</string>
             <target>D</target>
         </option>
@@ -112,6 +113,7 @@
 
             “I can help you if you want, but I require something in exchange.”
 
+          
         </dialogue>
         <options>
             <string>What?</string>
@@ -157,6 +159,7 @@
             And lastly, just beyond the cage bars, a key can be seen, hanging limply across an old hook on a wall.
 
         </dialogue>
+
         <options>
             <string>Next</string>
             <target>G</target>
