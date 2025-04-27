@@ -1,0 +1,24 @@
+<resources>
+    <start>
+        <dialogue>
+            It appears to be a hallway.
+
+            Decorations and posters advertising the next show line the walls.
+
+            Another doorway sits in front you, as well as to your left.
+
+            Which direction do you want to go?
+
+        </dialogue>
+        <option>
+            <string>Move North</string>
+            <target>north</target>
+        </option>
+        <option>
+            <string>Move West</string>
+            <target>west</target>
+        </option>
+    </start>
+
+
+</resources>

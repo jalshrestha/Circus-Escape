@@ -1,0 +1,127 @@
+<resources>
+    <start>
+        <dialogue>
+            Moving on you enter what appears to be a sleeping quarters of sorts. The room is filled top to bottom with beds, though they seem to be gathering dust.
+
+            Unused.
+
+            This place is the show that never ends I suppose.
+
+            Even if the beds are unused, however, some personal items seemed to have made their way in here. Perhaps for those who want a break between sets.
+
+            There also appears to be a closet in the corner.
+
+        </dialogue>
+        <option>
+            <string>Investigate belongings</string>
+            <target>A</target>
+        </option>
+        <option>
+            <string>Investigate closet</string>
+            <target>B</target>
+        </option>
+        <option>
+            <string>Leave</string>
+            <target>exit</target>
+        </option>
+    </start>
+
+
+
+    <A>
+        <dialogue>
+            Investigating the belongings closer you notice that the majority of items are just performance clothes and other necessities. No personal items like nicknacks or  photos.
+
+            Only one bed seemed to have personal photos, but they’re worn out and old.
+
+            You don’t think the people here have much of a life outside of the circus. Whether that's because they didn’t have much to begin with or are simply not allowed to is still up in the air.
+
+            Looking at the photo you can make out the image of a normal looking man and his family in front of a cabin.
+
+            He looks so normal.
+
+            It makes you wonder… how did the performers come to be here?
+
+            Did they choose to, or were they taken like yourself?
+
+            “Only freaks are supposed to be here. That’s what you’re thinking right?”
+
+            “And if that's the case why would such a normal man be here? Makes you wonder, doesn't it?”
+
+        </dialogue>
+        <option>
+            <string>Next</string>
+            <target>start</target>
+        </option>
+    </A>
+
+
+
+    <B>
+        <dialogue>
+            The closet is unlocked. See what's inside?
+
+        </dialogue>
+        <option>
+            <string>Yes</string>
+            <target>C</target>
+        </option>
+        <option>
+            <string>No</string>
+            <target>start</target>
+        </option>
+    </B>
+
+
+
+    <C>
+        <dialogue>
+            You enter the closet.
+
+            It is surprisingly spacious inside. About half the size of the room you just left.
+
+            You expected there to perhaps be more clothes or personal items in here, it is a closet after all, but to your surprise something else lines the walls.
+
+            Supplies.
+
+            But not just any supplies. Sewing needles, thread, strings, and clocks.
+
+            Everything was in a slight state of disrepair.
+
+            What was the purpose for this room? You wonder.
+
+            Our wonderful Ringmaster seemed artificial, and the Marionette was certainly so. Perhaps the performers here aren’t quite like you. But then that only raises more questions.
+
+            If everyone was a puppet for the show, why have a Crow and a Traveler?
+
+            Leave?
+
+        </dialogue>
+        <option>
+            <string>Yes</string>
+            <target>start</target>
+        </option>
+        <option>
+            <string>No</string>
+            <target>C</target>
+        </option>
+    </C>
+
+
+
+    <exit>
+        <dialogue>
+            Which direction do you want to go?
+
+        </dialogue>
+        <option>
+            <string>Move West</string>
+            <target>west</target>
+        </option>
+        <option>
+            <string>Move South</string>
+            <target>south</target>
+        </option>
+    </exit>
+
+</resources>
