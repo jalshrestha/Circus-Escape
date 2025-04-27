@@ -35,6 +35,7 @@ abstract class RoomScene : Scene() {
             }
             for (button in roomTransitionButtons)
             {
+                button.updateState()
                 button.enabled = true
                 button.visible = true
             }
@@ -122,6 +123,18 @@ abstract class RoomScene : Scene() {
             dialogueButtons.add(button)
             buttonNewX += (UIButton.DEFAULT_SIZE.width+buttonNewSpace)
         }
+
+        for (i in 0 .. dialogueButtons.size - 1) {
+            if (i > roomDialogue.optionTexts.size - 1) {
+                dialogueButtons.get(i).enabled = false
+                dialogueButtons.get(i).visible = false
+            } else {
+                dialogueButtons.get(i).text = roomDialogue.optionTexts.get(i).text
+                dialogueButtons.get(i).enabled = true
+                dialogueButtons.get(i).visible = true
+            }
+        }
+
 
         /*
         for (option : DialogueOption in roomDialogue.optionTexts)

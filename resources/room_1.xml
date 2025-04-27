@@ -99,7 +99,6 @@
 
         </dialogue>
         <option>
-
             <string>How do I get out?</string>
             <target>D</target>
         </option>
@@ -115,10 +114,10 @@
 
           
         </dialogue>
-        <options>
+        <option>
             <string>What?</string>
             <target>E</target>
-        </options>
+        </option>
     </D>
 
 
@@ -138,10 +137,10 @@
             “Deal?”
 
         </dialogue>
-        <options>
+        <option>
             <string>Deal</string>
             <target>F</target>
-        </options>
+        </option>
     </E>
 
 
@@ -160,10 +159,10 @@
 
         </dialogue>
 
-        <options>
+        <option>
             <string>Next</string>
             <target>G</target>
-        </options>
+        </option>
     </F>
 
 
@@ -173,18 +172,18 @@
             What do you do?
 
         </dialogue>
-        <options>
+        <option>
             <string>Investigate the wood</string>
             <target>H</target>
-        </options>
-        <options>
+        </option>
+        <option>
             <string>Investigate the bird cage</string>
             <target>I</target>
-        </options>
-        <options>
+        </option>
+        <option>
             <string>Investigate the bars</string>
             <target>J</target>
-        </options>
+        </option>
     </G>
 
 
@@ -198,10 +197,10 @@
             Perhaps you could use this as a makeshift knife?
 
         </dialogue>
-        <options>
+        <option>
             <string>Next</string>
             <target>HH</target>
-        </options>
+        </option>
     </H>
 
 
@@ -211,14 +210,14 @@
             Take the wooden stake?
 
         </dialogue>
-        <options>
+        <option>
             <string>Take it</string>
             <target>G</target>
-        </options>
-        <options>
+        </option>
+        <option>
             <string>Leave it</string>
             <target>G</target>
-        </options>
+        </option>
     </HH>
 
 
@@ -234,10 +233,10 @@
             You decide to fiddle with the cage door. Jostling it back and forth you notice how weak the latch is.
 
         </dialogue>
-        <options>
+        <option>
             <string>Next</string>
             <target>II</target>
-        </options>
+        </option>
     </I>
 
 
@@ -251,14 +250,14 @@
             Use stake?
 
         </dialogue>
-        <options>
+        <option>
             <string>Yes</string>
             <target>III</target>
-        </options>
-        <options>
+        </option>
+        <option>
             <string>No</string>
             <target>G</target>
-        </options>
+        </option>
     </II>
 
 
@@ -272,10 +271,10 @@
             “It’s been quite a while since I was last able to spread my wings.”
 
         </dialogue>
-        <options>
+        <option>
             <string>Next</string>
             <target>G</target>
-        </options>
+        </option>
     </III>
 
 
@@ -287,10 +286,10 @@
             There is a key hanging on the other side, but it's much too far away to reach.
 
         </dialogue>
-        <options>
+        <option>
             <string>Next</string>
             <target>G</target>
-        </options>
+        </option>
     </J>
 
 
@@ -302,10 +301,10 @@
             There is a key hanging on the other side, but it's much too far away to reach.
 
         </dialogue>
-        <options>
+        <option>
             <string>Next</string>
             <target>K</target>
-        </options>
+        </option>
     </J>
 
 
@@ -315,14 +314,14 @@
             Perhaps I could get it for you?
 
         </dialogue>
-        <options>
+        <option>
             <string>Retrieve</string>
             <target>L</target>
-        </options>
-        <options>
+        </option>
+        <option>
             <string>Deny</string>
             <target>G</target>
-        </options>
+        </option>
     </K>
 
 
@@ -342,14 +341,14 @@
             Now with your friend the white crow free, however, you wonder if anything else beyond the cage could be reachable.
 
         </dialogue>
-        <options>
+        <option>
             <string>Are there any other objects out there?</string>
             <target>M</target>
-        </options>
-        <options>
+        </option>
+        <option>
             <string>What's beyond this room?</string>
             <target>N</target>
-        </options>
+        </option>
     </L>
 
 
@@ -367,14 +366,14 @@
             On top of the table, lies an old marionette. Its paint is slightly chipping, and its jaw crooked.
 
         </dialogue>
-        <options>
+        <option>
             <string>Are there any other objects out there?</string>
             <target>M</target>
-        </options>
-        <options>
+        </option>
+        <option>
             <string>What's beyond this room?</string>
             <target>N</target>
-        </options>
+        </option>
     </L>
 
 
@@ -384,22 +383,22 @@
             Which would you like me to investigate?
 
         </dialogue>
-        <options>
+        <option>
             <string>The pins and hoops</string>
             <target>M1</target>
-        </options>
-        <options>
+        </option>
+        <option>
             <string>The rope</string>
             <target>M2</target>
-        </options>
-        <options>
+        </option>
+        <option>
             <string>The cloth</string>
             <target>M3</target>
-        </options>
-        <options>
+        </option>
+        <option>
             <string>The marionette</string>
             <target>M4</target>
-        </options>
+        </option>
     </M>
 
 
@@ -413,10 +412,10 @@
             Picking one up, the pins are far too heavy for me to lift, and the hoops are too awkwardly positioned to free from the pin pile.
 
         </dialogue>
-        <options>
+        <option>
             <string>Next</string>
             <target>M</target>
-        </options>
+        </option>
     </M1>
 
 
@@ -428,10 +427,10 @@
             The pipes are cracked. They must be an old, defective set.
 
         </dialogue>
-        <options>
+        <option>
             <string>Next</string>
             <target>M</target>
-        </options>
+        </option>
     </M2>
 
 
@@ -443,10 +442,10 @@
             If you want to investigate further the marionette will have to be moved.
 
         </dialogue>
-        <options>
+        <option>
             <string>Next</string>
             <target>M</target>
-        </options>
+        </option>
     </M3>
 
 
@@ -474,14 +473,14 @@
             “O-oh don’t be like that b-birdie. I-I just w-want a bit of fun. I haven’t s-seen anyone here in a l-long time.”
 
         </dialogue>
-        <options>
+        <option>
             <string>What do you want?</string>
             <target>M5</target>
-        </options>
-        <options>
+        </option>
+        <option>
             <string>Just move already…</string>
             <target>M5</target>
-        </options>
+        </option>
     </M4>
 
 
@@ -515,14 +514,14 @@
             “Hmm… What do you think traveler?”
 
         </dialogue>
-        <options>
+        <option>
             <string>Accept</string>
             <target>M7</target>
-        </options>
-        <options>
+        </option>
+        <option>
             <string>Decline</string>
             <target>M6</target>
-        </options>
+        </option>
     </M5>
 
 
@@ -538,10 +537,10 @@
             The Crow would gladly leave the Marionette, but judging by your face you disagree traveler…
 
         </dialogue>
-        <options>
+        <option>
             <string>Accept</string>
             <target>M7</target>
-        </options>
+        </option>
     </M6>
 
 
@@ -561,10 +560,10 @@
             Take the saw?
 
         </dialogue>
-        <options>
+        <option>
             <string>Yes</string>
             <target>M8</target>
-        </options>
+        </option>
     </M7>
 
 
@@ -578,10 +577,10 @@
             You are now free.
 
         </dialogue>
-        <options>
+        <option>
             <string>Next</string>
             <target>L</target>
-        </options>
+        </option>
     </M8>
 
 
@@ -593,14 +592,14 @@
             Leave this room?
 
         </dialogue>
-        <options>
+        <option>
             <string>Yes</string>
             <target>north</target>
-        </options>
-        <options>
+        </option>
+        <option>
             <string>No</string>
             <target>L</target>
-        </options>
+        </option>
     </N>
 
 
