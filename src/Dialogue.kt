@@ -32,7 +32,13 @@ class Dialogue(
             root.file = file
             for (option : Xml in file.child("start")!!.children("option"))
             {
-                root.addOption(DialogueOption(option.child("string")!!.text, option.child("target")!!.text))
+                var temp : DialogueOption = DialogueOption(option.child("string")!!.text, option.child("target")!!.text)
+
+                if (option.child("lock") != null)
+                {
+                    temp.lock = option.child("lock")!!.text
+                }
+                root.addOption(temp)
             }
             return root
 
@@ -42,6 +48,10 @@ class Dialogue(
 
 class DialogueOption(
     val text: String,
-    val next: String
-)
+    val next: String,
+    var lock: String? = null
+
+) {
+    fun hasLock(): Boolean { return lock == null }
+}
 
