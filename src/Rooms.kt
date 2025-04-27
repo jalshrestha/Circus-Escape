@@ -11,6 +11,9 @@ import korlibs.korge.scene.*
 import korlibs.korge.view.onClick
 import korlibs.logger.*
 import korlibs.math.geom.*
+import korlibs.io.file.std.*
+import korlibs.image.format.readBitmap
+import korlibs.io.async.*
 
 // Base class for all rooms
 abstract class RoomScene : Scene() {
@@ -20,9 +23,34 @@ abstract class RoomScene : Scene() {
     lateinit var roomDialogue : Dialogue
     lateinit var roomText: Text
     var dialogueButtons : ArrayList<UIButton> = ArrayList<UIButton>()
+
     var roomTransitionButtons : ArrayList<UIButton> = ArrayList<UIButton>()
+
     open val roomItems: List<String> = emptyList()
     open fun getRoomExits(): Map<String, suspend () -> Unit> = emptyMap()
+    
+    // New method for custom room initialization - to be overridden in subclasses
+    open suspend fun SContainer.customInit() {}
+
+    fun updateDialogue(buttonClicked : Int)
+    {
+        roomDialogue.changeText(roomDialogue.optionTexts.get(buttonClicked).next)
+        roomText.text = roomDialogue.textBody
+
+        //Disabling buttons when the code is
+        for (i in 0 .. dialogueButtons.size - 1)
+        {
+            if (i > roomDialogue.optionTexts.size - 1)
+            {
+                dialogueButtons.get(i).enabled = false
+                dialogueButtons.get(i).visible = false
+            }
+            else
+            {
+                dialogueButtons.get(i).text = roomDialogue.optionTexts.get(i).text
+            }
+        }
+    }
 
     fun updateDialogue(buttonClicked : Int)
     {
@@ -79,6 +107,10 @@ abstract class RoomScene : Scene() {
         }
 
 
+        // Add inventory button to each room
+        addInventoryButton(sceneContainer.stage)
+
+
         roomText = text(roomDescription) {
             position(50, 100)
             color = Colors.WHITE
@@ -86,10 +118,45 @@ abstract class RoomScene : Scene() {
         }
 
         if (roomItems.isNotEmpty()) {
-            text("You see: ${roomItems.joinToString()}") {
+            // Display "You see:" text
+            text("You see:", textSize = 18.0) {
                 position(50, 180)
                 color = Colors["#ADD8E6"]
             }
+            
+            // We don't need to display item icons here - they will be collectible items
+        }
+
+        val buttonNewSpace = (width-(UIButton.DEFAULT_SIZE.width*roomDialogue.optionTexts.size))/(roomDialogue.optionTexts.size+2)
+        var buttonNewX = buttonNewSpace
+
+        for (i in 0 .. 2 )
+        {
+            var button : UIButton
+            if(roomDialogue.optionTexts.size > i) //If there exists a current dialogue option
+            {
+                button = uiButton(roomDialogue.optionTexts.get(i).text) {
+
+                    position( buttonNewX, 300)
+                    onClick {
+                        updateDialogue(i)
+                    }
+                }
+            }
+
+            else
+            {
+                button = uiButton("Dummy") {
+
+                    position( buttonNewX, 300)
+                    onClick {
+                        updateDialogue(i)
+                    }
+                }
+            }
+
+            dialogueButtons.add(button)
+            buttonNewX += (UIButton.DEFAULT_SIZE.width+buttonNewSpace)
         }
         var button : UIButton
         val buttonNewSpace = (width-(UIButton.DEFAULT_SIZE.width*roomDialogue.optionTexts.size))/(roomDialogue.optionTexts.size+2)
@@ -136,21 +203,6 @@ abstract class RoomScene : Scene() {
         }
 
 
-        /*
-        for (option : DialogueOption in roomDialogue.optionTexts)
-        {
-            var button = uiButton(option.text) {
-
-                position( buttonNewX, 300)
-                onClick {
-                    updateDialogue()
-                }
-            }
-            dialogueButtons.add(button)
-
-            buttonNewX += (UIButton.DEFAULT_SIZE.width+buttonNewSpace)
-        }
-        */
         //updateScene()
         val buttonSpace = (width-(UIButton.DEFAULT_SIZE.width*roomExits.size))/(roomExits.size+2)
         var buttonX = buttonSpace
@@ -167,6 +219,9 @@ abstract class RoomScene : Scene() {
             roomTransitionButtons.add(button)
             buttonX += (UIButton.DEFAULT_SIZE.width+buttonSpace)
         }
+
+        // Call custom initialization for this room
+        customInit()
     }
 }
 
@@ -176,6 +231,21 @@ class RoomOne : RoomScene() {
     override val roomName = "Room One"
     override val roomXmlString = "room_1.xml"
     override var roomDescription: String = "Dummy"
+
+    // Add room items
+    override val roomItems = listOf("Red Potion")
+    
+    // Override the customInit method to position item next to "You see:" text
+    override suspend fun SContainer.customInit() {
+        // Add a collectible potion to the room near the "You see:" text
+        createCollectibleItem(
+            x = 150.0,
+            y = 160.0,
+            itemId = "red_potion"
+        )
+    }
+    
+
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "North" to { sceneContainer.changeTo{ RoomTwo() } }
     )
@@ -187,22 +257,53 @@ class RoomTwo : RoomScene() {
         Add Description
     """.trimIndent()
     override val roomXmlString = "room_1.xml"
+
+    // Add room items
+    override val roomItems = listOf("Book")
+    
+    // Override the customInit method to position item next to "You see:" text
+    override suspend fun SContainer.customInit() {
+        // Add a collectible book to the room near the "You see:" text
+        createCollectibleItem(
+            x = 150.0,
+            y = 160.0,
+            itemId = "book"
+        )
+    }
+    
+
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "North" to { sceneContainer.changeTo{ RoomNine() } },
         "West" to { sceneContainer.changeTo{ RoomThree() } },
     )
 }
+
 class RoomThree : RoomScene() {
     override val roomName = "Room Three"
     override var roomDescription = """
         Add Description
     """.trimIndent()
     override val roomXmlString = "room_1.xml"
+
+    // Add room items
+    override val roomItems = listOf("Green Potion")
+    
+    // Override the customInit method to position item next to "You see:" text
+    override suspend fun SContainer.customInit() {
+        // Add a collectible green potion to the room near the "You see:" text
+        createCollectibleItem(
+            x = 150.0,
+            y = 160.0,
+            itemId = "green_potion"
+        )
+    }
+    
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "South" to { sceneContainer.changeTo{ RoomTwelve() } },
         "West" to { sceneContainer.changeTo{ RoomFour() } },
     )
 }
+
 class RoomFour : RoomScene() {
     override val roomName = "Room Four"
     override var roomDescription = """
@@ -213,18 +314,34 @@ class RoomFour : RoomScene() {
         "North" to { sceneContainer.changeTo{ RoomFive() } },
     )
 }
+
 class RoomFive : RoomScene() {
     override val roomName = "Room Five"
     override var roomDescription = """
         Add Description
     """.trimIndent()
     override val roomXmlString = "room_1.xml"
+
+    // Add hammer to room items
+    override val roomItems = listOf("Hammer")
+    
+    // Override customInit to add the hammer collectible near the "You see:" text
+    override suspend fun SContainer.customInit() {
+        // Add a collectible hammer to the room
+        createCollectibleItem(
+            x = 150.0,
+            y = 160.0,
+            itemId = "hammer"
+        )
+    }
+    
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "North" to { sceneContainer.changeTo{ RoomSix() } },
         "West" to { sceneContainer.changeTo{ RoomEleven() } },
         "East" to { sceneContainer.changeTo{ RoomTen() } },
     )
 }
+
 class RoomSix : RoomScene() {
     override val roomName = "Room Six"
     override var roomDescription = """
@@ -236,6 +353,7 @@ class RoomSix : RoomScene() {
 //        "East" to { sceneContainer.changeTo{ RiverBank() } }
 //    )
 }
+
 class RoomSeven : RoomScene() {
     override val roomName = "Room Seven"
     override var roomDescription = """
@@ -246,6 +364,7 @@ class RoomSeven : RoomScene() {
         "East" to { sceneContainer.changeTo{ RoomSeven() } },
     )
 }
+
 class RoomEight : RoomScene() {
     override val roomName = "Room Eight"
     override var roomDescription = """
@@ -257,6 +376,7 @@ class RoomEight : RoomScene() {
 //        "East" to { sceneContainer.changeTo{ RiverBank() } }
 //    )
 }
+
 class RoomNine : RoomScene() {
     override val roomName = "Room Nine"
     override var roomDescription = """
@@ -268,6 +388,7 @@ class RoomNine : RoomScene() {
         "South" to { sceneContainer.changeTo{ RoomThirteen() } },
     )
 }
+
 class RoomTen : RoomScene() {
     override val roomName = "Room Ten"
     override var roomDescription = """
@@ -297,6 +418,7 @@ class RoomTwelve : RoomScene() {
     override val roomXmlString = "room_1.xml"
 
 }
+
 class RoomThirteen : RoomScene() {
     override val roomName = "Room Thirteen"
     override var roomDescription = """
@@ -305,6 +427,7 @@ class RoomThirteen : RoomScene() {
     override val roomXmlString = "room_1.xml"
 
 }
+
 class RoomFourteen : RoomScene() {
     override val roomName = "Room Fourteen"
     override var roomDescription = """

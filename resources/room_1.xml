@@ -112,12 +112,14 @@
 
             “I can help you if you want, but I require something in exchange.”
 
+
           
         </dialogue>
         <option>
             <string>What?</string>
             <target>E</target>
         </option>
+
     </D>
 
 
@@ -137,10 +139,12 @@
             “Deal?”
 
         </dialogue>
+
         <option>
             <string>Deal</string>
             <target>F</target>
         </option>
+
     </E>
 
 
@@ -163,6 +167,7 @@
             <string>Next</string>
             <target>G</target>
         </option>
+
     </F>
 
 
@@ -184,6 +189,7 @@
             <string>Investigate the bars</string>
             <target>J</target>
         </option>
+
     </G>
 
 
@@ -201,6 +207,7 @@
             <string>Next</string>
             <target>HH</target>
         </option>
+
     </H>
 
 
@@ -218,6 +225,7 @@
             <string>Leave it</string>
             <target>G</target>
         </option>
+
     </HH>
 
 
@@ -233,10 +241,12 @@
             You decide to fiddle with the cage door. Jostling it back and forth you notice how weak the latch is.
 
         </dialogue>
+
         <option>
             <string>Next</string>
             <target>II</target>
         </option>
+
     </I>
 
 
@@ -250,6 +260,7 @@
             Use stake?
 
         </dialogue>
+
         <option>
             <string>Yes</string>
             <target>III</target>
@@ -258,6 +269,7 @@
             <string>No</string>
             <target>G</target>
         </option>
+
     </II>
 
 
@@ -275,6 +287,7 @@
             <string>Next</string>
             <target>G</target>
         </option>
+
     </III>
 
 
@@ -290,6 +303,7 @@
             <string>Next</string>
             <target>G</target>
         </option>
+
     </J>
 
 
@@ -305,6 +319,7 @@
             <string>Next</string>
             <target>K</target>
         </option>
+
     </J>
 
 
@@ -322,6 +337,7 @@
             <string>Deny</string>
             <target>G</target>
         </option>
+
     </K>
 
 
@@ -349,6 +365,7 @@
             <string>What's beyond this room?</string>
             <target>N</target>
         </option>
+
     </L>
 
 
@@ -366,6 +383,7 @@
             On top of the table, lies an old marionette. Its paint is slightly chipping, and its jaw crooked.
 
         </dialogue>
+
         <option>
             <string>Are there any other objects out there?</string>
             <target>M</target>
@@ -374,6 +392,7 @@
             <string>What's beyond this room?</string>
             <target>N</target>
         </option>
+
     </L>
 
 
@@ -383,6 +402,7 @@
             Which would you like me to investigate?
 
         </dialogue>
+
         <option>
             <string>The pins and hoops</string>
             <target>M1</target>
@@ -399,6 +419,7 @@
             <string>The marionette</string>
             <target>M4</target>
         </option>
+
     </M>
 
 
@@ -412,10 +433,12 @@
             Picking one up, the pins are far too heavy for me to lift, and the hoops are too awkwardly positioned to free from the pin pile.
 
         </dialogue>
+
         <option>
             <string>Next</string>
             <target>M</target>
         </option>
+
     </M1>
 
 
@@ -427,10 +450,12 @@
             The pipes are cracked. They must be an old, defective set.
 
         </dialogue>
+
         <option>
             <string>Next</string>
             <target>M</target>
         </option>
+
     </M2>
 
 
@@ -442,10 +467,12 @@
             If you want to investigate further the marionette will have to be moved.
 
         </dialogue>
+
         <option>
             <string>Next</string>
             <target>M</target>
         </option>
+
     </M3>
 
 
@@ -473,6 +500,7 @@
             “O-oh don’t be like that b-birdie. I-I just w-want a bit of fun. I haven’t s-seen anyone here in a l-long time.”
 
         </dialogue>
+
         <option>
             <string>What do you want?</string>
             <target>M5</target>
@@ -481,6 +509,7 @@
             <string>Just move already…</string>
             <target>M5</target>
         </option>
+
     </M4>
 
 
@@ -514,6 +543,7 @@
             “Hmm… What do you think traveler?”
 
         </dialogue>
+
         <option>
             <string>Accept</string>
             <target>M7</target>
@@ -522,6 +552,7 @@
             <string>Decline</string>
             <target>M6</target>
         </option>
+
     </M5>
 
 
@@ -537,10 +568,12 @@
             The Crow would gladly leave the Marionette, but judging by your face you disagree traveler…
 
         </dialogue>
+
         <option>
             <string>Accept</string>
             <target>M7</target>
         </option>
+
     </M6>
 
 
@@ -560,10 +593,12 @@
             Take the saw?
 
         </dialogue>
+
         <option>
             <string>Yes</string>
             <target>M8</target>
         </option>
+
     </M7>
 
 
@@ -577,6 +612,7 @@
             You are now free.
 
         </dialogue>
+
         <option>
             <string>Next</string>
             <target>L</target>
@@ -592,6 +628,7 @@
             Leave this room?
 
         </dialogue>
+
         <option>
             <string>Yes</string>
             <target>north</target>
