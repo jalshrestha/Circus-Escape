@@ -66,7 +66,7 @@ class DialogueOption(
     var lock: Lock? = null
 
 ) {
-    fun hasLock(): Boolean { return lock == null }
+    fun hasLock(): Boolean { return lock != null }
 }
 class Lock(
     val type: String,

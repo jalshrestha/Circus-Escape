@@ -58,13 +58,14 @@ abstract class RoomScene : Scene() {
 
             if (roomDialogue.flag != null)
             {
+                println("Added flag: " + roomDialogue.flag!!)
                 flags.add(roomDialogue.flag!!)
             }
 
             //Disabling buttons when the code is
             for (i in 0 .. dialogueButtons.size - 1)
             {
-                var option = roomDialogue.optionTexts.get(i)
+
                 if (i > roomDialogue.optionTexts.size - 1)
                 {
                     dialogueButtons.get(i).enabled = false
@@ -72,6 +73,7 @@ abstract class RoomScene : Scene() {
                 }
                 else
                 {
+                    var option = roomDialogue.optionTexts.get(i)
                     if(!option.hasLock())
                     {
                         dialogueButtons.get(i).text = option.text
@@ -166,8 +168,8 @@ abstract class RoomScene : Scene() {
 
         for (i in 0 .. dialogueButtons.size - 1) {
             if (i > roomDialogue.optionTexts.size - 1) {
-                dialogueButtons.get(i).enabled = true
-                dialogueButtons.get(i).visible = true
+                dialogueButtons.get(i).enabled = false
+                dialogueButtons.get(i).visible = false
             } else {
                 dialogueButtons.get(i).text = roomDialogue.optionTexts.get(i).text
                 dialogueButtons.get(i).enabled = true

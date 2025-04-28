@@ -287,6 +287,7 @@
             <string>Next</string>
             <target>G</target>
         </option>
+        <flag>Bird</flag>
 
     </III>
 
@@ -302,6 +303,13 @@
         <option>
             <string>Next</string>
             <target>G</target>
+        </option>
+        <option>
+            <string>Ask for help</string>
+            <target>K</target>
+            <lock>
+                <flag_id>Bird</flag_id>
+            </lock>
         </option>
 
     </J>
@@ -631,7 +639,7 @@
 
         <option>
             <string>Yes</string>
-            <target>north</target>
+            <target>End</target>
         </option>
         <option>
             <string>No</string>
