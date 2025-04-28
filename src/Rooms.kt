@@ -124,11 +124,18 @@ abstract class RoomScene : Scene() {
         }
 
 
+        textBlock(
+            RichTextData(roomDescription, color = Colors.WHITE),
+            size = Size(500f, 100f),
+            align = TextAlignment.CENTER
+        ){
+
         // Add inventory button to each room
         addInventoryButton(sceneContainer.stage)
 
 
         roomText = text(roomDescription) {
+          
             position(50, 100)
             color = Colors.WHITE
             alignment = TextAlignment.CENTER
