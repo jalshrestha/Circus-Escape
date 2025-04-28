@@ -21,7 +21,7 @@ abstract class RoomScene : Scene() {
     abstract val roomName: String
     abstract val roomXmlString : String
     lateinit var roomDialogue : Dialogue
-    lateinit var roomText: Text
+    lateinit var roomText: TextBlock
     var flags : MutableList<String> = mutableListOf<String>()
     var dialogueButtons : ArrayList<UIButton> = ArrayList<UIButton>()
     var roomTransitionButtons : ArrayList<UIButton> = ArrayList<UIButton>()
@@ -49,11 +49,11 @@ abstract class RoomScene : Scene() {
                 button.enabled = true
                 button.visible = true
             }
-            roomText.text = "Where do you want to move?"
+            roomText.text = RichTextData(roomDialogue.textBody, color = Colors.WHITE)
         }
         else{
             roomDialogue.changeText(roomDialogue.optionTexts.get(buttonClicked).next)
-            roomText.text = roomDialogue.textBody
+            roomText.text = RichTextData(roomDialogue.textBody, color = Colors.WHITE)
 
             if (roomDialogue.flag != null)
             {
@@ -124,23 +124,26 @@ abstract class RoomScene : Scene() {
         }
 
 
-        textBlock(
+        roomText = textBlock(
             RichTextData(roomDescription, color = Colors.WHITE),
             size = Size(500f, 100f),
             align = TextAlignment.CENTER
-        ){
+        ) {
+            position(50, 100)
+        }
 
         // Add inventory button to each room
         addInventoryButton(sceneContainer.stage)
 
 
+            /*
         roomText = text(roomDescription) {
           
             position(50, 100)
             color = Colors.WHITE
             alignment = TextAlignment.CENTER
         }
-
+        */
         /*
         if (roomItems.isNotEmpty()) {
             // Display "You see:" text
