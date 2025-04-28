@@ -263,8 +263,8 @@
 
         </dialogue>
         <option>
-            <string>Next</string>
-            <target>north</target>
+            <string>Leave</string>
+            <target>End</target>
         </option>
     </I>
 

@@ -22,7 +22,7 @@
         </dialogue>
         <option>
             <string>Leave</string>
-            <target>A</target>
+            <target>End</target>
         </option>
         <option>
             <string>Unlock West Door</string>
@@ -33,23 +33,6 @@
             <target>C</target>
         </option>
     </start>
-
-
-
-    <A>
-        <dialogue>
-            Which direction do you want to go in?
-
-        </dialogue>
-        <option>
-            <string>Move North</string>
-            <target>north</target>
-        </option>
-        <option>
-            <string>Move South</string>
-            <target>south</target>
-        </option>
-    </A>
 
 
 
@@ -78,12 +61,16 @@
         </dialogue>
         <option>
             <string>Leave</string>
-            <target>A</target>
+            <target>End</target>
         </option>
         <option>
             <string>Unlock East Door</string>
             <target>C</target>
+            <lock>
+                <inv_id>key</inv_id>
+            </lock>
         </option>
+        <item>leg</item>
     </B>
 
 
@@ -92,12 +79,12 @@
         <dialogue>
             With a click of the key the door opens.
 
-            You enter the main room.
+            Are you sure you want to enter the east door?
 
         </dialogue>
         <option>
-            <string>Enter</string>
-            <target>east</target>
+            <string>Next</string>
+            <target>End</target>
         </option>
     </C>
 

@@ -21,12 +21,8 @@
 
         </dialogue>
         <option>
-            <string>Move North</string>
-            <target>north</target>
-        </option>
-        <option>
-            <string>Move South</string>
-            <target>south</target>
+            <string>Leave</string>
+            <target>End</target>
         </option>
     </start>
 

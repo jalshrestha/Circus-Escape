@@ -7,6 +7,28 @@
 
             “Y-you have my leg I p-presume?”
 
+        </dialogue>
+        <option>
+            <string>Yes</string>
+            <target>A</target>
+            <lock>
+                <inv_id>leg</inv_id>
+            </lock>
+        </option>
+        <option>
+            <string>No</string>
+            <target>End</target>
+        </option>
+        <option>
+            <string>Leave</string>
+            <target>End</target>
+        </option>
+
+    </start>
+
+
+    <A>
+        <dialogue>
             “And what if we didn’t?”
 
             “N-no y-you have to ha-”
@@ -39,10 +61,11 @@
 
         </dialogue>
         <option>
-            <string>Exit</string>
-            <target>north</target>
+            <string>Leave</string>
+            <target>End</target>
         </option>
-    </start>
+        <item>marionette</item>
+    </A>
 
 
 </resources>
