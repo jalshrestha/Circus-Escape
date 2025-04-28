@@ -1,0 +1,26 @@
+<resources>
+    <start>
+        <dialogue>
+            The room is barren with a large mirror covering one side.
+
+            It seems to be a practice room.
+
+            Hoops and ribbons hang from the ceiling to allow for acrobats to practice.
+
+            Equipment lays alone in a corner waiting to be used.
+
+            Which direction fo you want to go in?
+
+        </dialogue>
+        <option>
+            <string>Move East</string>
+            <target>east</target>
+        </option>
+        <option>
+            <string>Move North</string>
+            <target>north</target>
+        </option>
+    </start>
+
+
+</resources>

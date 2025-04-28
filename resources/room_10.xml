@@ -1,0 +1,112 @@
+<resources>
+    <start>
+        <dialogue>
+            The main room.
+
+            “You can’t see it, but it's completely unchanged since the last time I was here.”
+
+            The lights are dim, basking most of it in complete darkness.
+
+            “Even for someone sighted like myself it's hard to make out any detail.”
+
+            Audience stands surround the large stage. They sit empty and unattended, but the scratches and stains hint at their recent use.
+
+            A show has ended for the day. The perfect time to enter.
+
+            “This is where our beloved Ringmaster blinded you. There must be a hint as to where the key for that blindfold may rest.”
+
+            Walking a bit further in, the glint of something metal could be seen in the distance.
+
+            That must be it. Or at least something useful if nothing else.
+
+            You decide to continue in.
+
+            “We’ll have to be careful though, you never know when Poppy might-”
+
+        </dialogue>
+        <option>
+            <string>Next</string>
+            <target>A</target>
+        </option>
+    </start>
+
+    <A>
+        <dialogue>
+            “Is that you, Traveler?” A voice rang out from somewhere in the room. It echoed on the walls in a way that made its exact position unknown.
+
+            It was her.
+
+            The Ringmaster.
+
+            “I can’t believe you would be so mean as to break out. I thought we had an understanding.”
+
+            “Didn’t we bond before? When we first met.” The voice grew closer.
+
+            “We both want purpose, and I was so gratuitous as to give you one.”
+
+            You didn’t know what to say.
+
+            “And you.” She pointed at the Crow on your shoulder.
+
+            “I expected more from you. You used to be the star of our show, but now you’re throwing everything away over one measly punishment?” Poppy chided.
+
+            Her form began to take shape out of the shadows. She grew closer and closer.
+
+        </dialogue>
+        <option>
+            <string>Next</string>
+            <target>B</target>
+        </option>
+    </A>
+
+
+    <B>
+        <dialogue>
+            “And my dear Marionette. Did you think I abandoned you? Is that why you’re here.”
+
+            “I-I don- I- I mean… I-I didn’t m-mean to-”
+
+            “No no. I understand. No need for excuses.”
+
+            A soft scuttling could be heard.
+
+            “You must have been so sad being left for repairs like that. Being separated from your sisters. I’m sure it was lonely. Truly my mistake.”
+
+            “I’ll be sure to rectify that immediately.” The scuttling grew louder and louder. From the darkness appeared more Marionette’s though these ones were in pristine condition.
+
+            “Though, before I can bring you back to the show I do believe a punishment is in order.”
+
+            Suddenly the hands of the Marionette’s surrounded you. Their arms may have been tiny, but more than a dozen surrounded you, pulling you down.
+
+        </dialogue>
+        <option>
+            <string>Next</string>
+            <target>C</target>
+        </option>
+    </B>
+
+
+    <B>
+        <dialogue>
+            “Honestly I don’t know why you thought you could just leave.”
+
+            “Didn’t I tell you before…”
+
+            “This is the circus that never ends.”
+
+            A grin could be heard within her voice.
+
+            “Your time as a Traveler has ended. Your new purpose is that of a clown.”
+
+            “Welcome time ender. I do look forward to your future show.”
+
+            And just as before you once again lose consciousness.
+
+        </dialogue>
+        <option>
+            <string></string>
+            <target></target>
+        </option>
+    </B>
+
+</resources>

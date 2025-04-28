@@ -1,0 +1,42 @@
+<resources>
+    <start>
+        <dialogue>
+            The hallway is nothing of note, though there is a strange door to the side.
+
+            Unlike the previous doors this one appears to be caged. Barred off from use.
+
+            What surprised you the most was that this cage was metal rather than the wooden one you were personally acquainted with.
+
+            You move closer to it. With each step you swear you can hear something. It becomes clearer and clearer until…
+
+            You hear a growl.
+
+            “Who are you?” The voice spat out. It was deep, layered, with an undercurrent of a beastly gravel.
+
+            Something was being kept here.
+
+            A prisoner like you, though you couldn’t quite be sure if for the same reasons.
+
+            “Travelers.” The Crow said simply in response. “We’re not looking for any trouble, so we’ll just be on our way now.”
+
+            “Good, no reason to stay long in a place like this.” The Beast responded.
+
+            It sounded sad saying those words. It sounded monstrous, but perhaps it truly was just trapped here like you were.
+
+            You move on for now.
+
+            Which direction do you want to go in?
+
+        </dialogue>
+        <option>
+            <string>Move West</string>
+            <target>west</target>
+        </option>
+        <option>
+            <string>Move East</string>
+            <target>east</target>
+        </option>
+    </start>
+
+
+</resources>
