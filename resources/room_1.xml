@@ -1,13 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
 <resources>
     <start>
         <dialogue>
-            Until…
+            Until… &#xA;
 
-            “Hello.”
+            “Hello.”&#xA;
 
-            “Who are you?”
+            “Who are you?”&#xA;
 
-            A voice said.
+            A voice said.&#xA;
 
             “Are you awake?”
 
