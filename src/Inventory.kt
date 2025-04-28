@@ -30,7 +30,7 @@ object Inventory {
     private val _items = mutableListOf<String>()
     val items: List<InventoryItem> get() = _items.mapNotNull { id -> availableItems[id] }
 
-    fun hasItem(id: String) : Boolean {
+    fun hasItem(id: String?) : Boolean {
         return _items.contains(id)
     }
 
@@ -171,7 +171,7 @@ fun Container.createCollectibleItem(x: Double, y: Double, itemId: String, onColl
 
     return container {
         position(x, y)
-
+        visible = false
         solidRect(itemWidth + 4.0, itemHeight + 4.0, Colors.GOLD)
         solidRect(itemWidth, itemHeight, Colors["#333333"]) {
             position(2.0, 2.0)
@@ -187,21 +187,22 @@ fun Container.createCollectibleItem(x: Double, y: Double, itemId: String, onColl
         }
 
         container {
+            /*
             solidRect(itemWidth, itemHeight * 0.3, Colors["#222222"]) {
                 position(0, itemHeight * 0.7)
                 alpha = 0.7
             }
-
+            */
             text(item.name, textSize = 14.0, fill = Colors.WHITE) {
                 position(itemWidth * 0.5, itemHeight * 0.05)
                 alignment = TextAlignment.CENTER
             }
-
+            /*
             text("TAKE", textSize = 12.0, fill = Colors.YELLOW) {
                 position(itemWidth * 0.5, itemHeight * 0.2)
                 alignment = TextAlignment.CENTER
             }
-
+            */
             position(0, itemHeight * 0.7)
         }
 

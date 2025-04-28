@@ -24,10 +24,9 @@ abstract class RoomScene : Scene() {
     lateinit var roomText: Text
     var flags : MutableList<String> = mutableListOf<String>()
     var dialogueButtons : ArrayList<UIButton> = ArrayList<UIButton>()
-
     var roomTransitionButtons : ArrayList<UIButton> = ArrayList<UIButton>()
-
     open val roomItems: List<String> = emptyList()
+    lateinit var activeItems: MutableMap<String, Container>
     open fun getRoomExits(): Map<String, suspend () -> Unit> = emptyMap()
     
     // New method for custom room initialization - to be overridden in subclasses
@@ -58,10 +57,14 @@ abstract class RoomScene : Scene() {
 
             if (roomDialogue.flag != null)
             {
-                println("Added flag: " + roomDialogue.flag!!)
                 flags.add(roomDialogue.flag!!)
             }
+            if (roomDialogue.item != null)
+            {
+                activeItems[roomDialogue.item]?.visible = true
+                activeItems[roomDialogue.item]?.mouseEnabled = true
 
+            }
             //Disabling buttons when the code is
             for (i in 0 .. dialogueButtons.size - 1)
             {
@@ -81,12 +84,21 @@ abstract class RoomScene : Scene() {
                         dialogueButtons.get(i).visible = true
                     }
                     else{
-                        if(option.lock?.type  == "Inventory")
+                        dialogueButtons.get(i).enabled = false
+                        dialogueButtons.get(i).visible = false
+
+                        if(option.lock?.type  == "inventory" && Inventory.hasItem(option.lock?.id))
                         {
+                            dialogueButtons.get(i).text = option.text
+                            dialogueButtons.get(i).enabled = true
+                            dialogueButtons.get(i).visible = true
                             //Check if inventory has lock.id and if so, show the option
                         }
-                        if(option.lock?.type == "Flag")
+                        if(option.lock?.type == "flag" && flags.contains(option.lock?.id))
                         {
+                            dialogueButtons.get(i).text = option.text
+                            dialogueButtons.get(i).enabled = true
+                            dialogueButtons.get(i).visible = true
                             //Check if the room's list of flags has lock.id, and if so, show the option
                         }
                     }
@@ -122,6 +134,7 @@ abstract class RoomScene : Scene() {
             alignment = TextAlignment.CENTER
         }
 
+        /*
         if (roomItems.isNotEmpty()) {
             // Display "You see:" text
             text("You see:", textSize = 18.0) {
@@ -131,7 +144,7 @@ abstract class RoomScene : Scene() {
             
             // We don't need to display item icons here - they will be collectible items
         }
-
+        */
 
         var button : UIButton
         val buttonNewSpace = (width-(UIButton.DEFAULT_SIZE.width*4))/(4+2)
@@ -213,11 +226,11 @@ class RoomOne : RoomScene() {
     // Override the customInit method to position item next to "You see:" text
     override suspend fun SContainer.customInit() {
         // Add a collectible potion to the room near the "You see:" text
-        createCollectibleItem(
+        activeItems = mutableMapOf("red_potion" to createCollectibleItem(
             x = 150.0,
             y = 160.0,
             itemId = "red_potion"
-        )
+        ))
     }
     
 
