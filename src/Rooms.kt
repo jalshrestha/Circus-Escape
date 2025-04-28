@@ -49,7 +49,7 @@ abstract class RoomScene : Scene() {
                 button.enabled = true
                 button.visible = true
             }
-            roomText.text = RichTextData(roomDialogue.textBody, color = Colors.WHITE)
+            roomText.text = RichTextData("Where would you like to go?", color = Colors.WHITE)
         }
         else{
             roomDialogue.changeText(roomDialogue.optionTexts.get(buttonClicked).next)
