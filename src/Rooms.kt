@@ -26,10 +26,12 @@ abstract class RoomScene : Scene() {
             alignment = TextAlignment.CENTER
         }
 
-        text(roomDescription) {
+        textBlock(
+            RichTextData(roomDescription, color = Colors.WHITE),
+            size = Size(500f, 100f),
+            align = TextAlignment.CENTER
+        ){
             position(50, 100)
-            color = Colors.WHITE
-            alignment = TextAlignment.CENTER
         }
 
         if (roomItems.isNotEmpty()) {
