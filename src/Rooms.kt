@@ -22,6 +22,7 @@ abstract class RoomScene : Scene() {
     abstract val roomXmlString : String
     lateinit var roomDialogue : Dialogue
     lateinit var roomText: Text
+    var flags : MutableList<String> = mutableListOf<String>()
     var dialogueButtons : ArrayList<UIButton> = ArrayList<UIButton>()
 
     var roomTransitionButtons : ArrayList<UIButton> = ArrayList<UIButton>()
@@ -55,9 +56,15 @@ abstract class RoomScene : Scene() {
             roomDialogue.changeText(roomDialogue.optionTexts.get(buttonClicked).next)
             roomText.text = roomDialogue.textBody
 
+            if (roomDialogue.flag != null)
+            {
+                flags.add(roomDialogue.flag!!)
+            }
+
             //Disabling buttons when the code is
             for (i in 0 .. dialogueButtons.size - 1)
             {
+                var option = roomDialogue.optionTexts.get(i)
                 if (i > roomDialogue.optionTexts.size - 1)
                 {
                     dialogueButtons.get(i).enabled = false
@@ -65,9 +72,23 @@ abstract class RoomScene : Scene() {
                 }
                 else
                 {
-                    dialogueButtons.get(i).text = roomDialogue.optionTexts.get(i).text
-                    dialogueButtons.get(i).enabled = true
-                    dialogueButtons.get(i).visible = true
+                    if(!option.hasLock())
+                    {
+                        dialogueButtons.get(i).text = option.text
+                        dialogueButtons.get(i).enabled = true
+                        dialogueButtons.get(i).visible = true
+                    }
+                    else{
+                        if(option.lock?.type  == "Inventory")
+                        {
+                            //Check if inventory has lock.id and if so, show the option
+                        }
+                        if(option.lock?.type == "Flag")
+                        {
+                            //Check if the room's list of flags has lock.id, and if so, show the option
+                        }
+                    }
+
                 }
             }
         }
@@ -111,10 +132,10 @@ abstract class RoomScene : Scene() {
 
 
         var button : UIButton
-        val buttonNewSpace = (width-(UIButton.DEFAULT_SIZE.width*roomDialogue.optionTexts.size))/(roomDialogue.optionTexts.size+2)
+        val buttonNewSpace = (width-(UIButton.DEFAULT_SIZE.width*4))/(4+2)
         var buttonNewX = buttonNewSpace
 
-        for (i in 0 .. 2 )
+        for (i in 0 .. 3 )
         {
 
             if(roomDialogue.optionTexts.size > i) //If there exists a current dialogue option
@@ -145,8 +166,8 @@ abstract class RoomScene : Scene() {
 
         for (i in 0 .. dialogueButtons.size - 1) {
             if (i > roomDialogue.optionTexts.size - 1) {
-                dialogueButtons.get(i).enabled = false
-                dialogueButtons.get(i).visible = false
+                dialogueButtons.get(i).enabled = true
+                dialogueButtons.get(i).visible = true
             } else {
                 dialogueButtons.get(i).text = roomDialogue.optionTexts.get(i).text
                 dialogueButtons.get(i).enabled = true
@@ -387,3 +408,8 @@ class RoomFourteen : RoomScene() {
     """.trimIndent()
     override val roomXmlString = "room_1.xml"
 }
+
+class Flag (
+    id : String ,
+    status : Boolean
+)

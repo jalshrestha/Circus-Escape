@@ -30,6 +30,10 @@ object Inventory {
     private val _items = mutableListOf<String>()
     val items: List<InventoryItem> get() = _items.mapNotNull { id -> availableItems[id] }
 
+    fun hasItem(id: String) : Boolean {
+        return _items.contains(id)
+    }
+
     fun addItem(itemId: String) {
         if (availableItems.containsKey(itemId) && _items.size < GRID_COLS * GRID_ROWS) {
             _items.add(itemId)
