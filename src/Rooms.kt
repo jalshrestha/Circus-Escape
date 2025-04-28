@@ -53,6 +53,7 @@ abstract class RoomScene : Scene() {
                         dialogueButtons.get(i).enabled = true
                         dialogueButtons.get(i).visible = true
                     } else {
+
                         dialogueButtons.get(i).enabled = false
                         dialogueButtons.get(i).visible = false
 
@@ -176,11 +177,11 @@ abstract class RoomScene : Scene() {
         roomText = textBlock(
             RichTextData(roomDescription, color = Colors.WHITE),
             size = Size(500f, 200f),
-            align = TextAlignment.CENTER
+            align = TextAlignment.TOP_LEFT
 
         ) {
             position(50, 100)
-            addFixedUpdater(80.timesPerSecond)
+            addFixedUpdater(120.timesPerSecond)
             {
                 roomDialogue.addTime()
                 roomText?.plainText = roomDialogue.getPartialText()
@@ -491,8 +492,9 @@ class RoomE : RoomScene() {
     }
 
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
-        "North" to { sceneContainer.changeTo{ RoomTwo() } },
+        "North" to { sceneContainer.changeTo { RoomTwo() } },
     )
+}
 
 class RoomFourteen : RoomScene() {
     override val roomName = "Room Fourteen"

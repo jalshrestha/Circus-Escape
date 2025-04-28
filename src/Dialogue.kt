@@ -80,7 +80,19 @@ class Dialogue(
             for (option : Xml in file.child("start")!!.children("option"))
             {
                 var temp : DialogueOption = DialogueOption(option.child("string")!!.text, option.child("target")!!.text)
-
+                if (option.child("lock") != null)
+                {
+                    println("has lock")
+                    if(option.child("lock")!!.child("inv_id") != null)
+                    {
+                        temp.lock = Lock("inventory", option.child("lock")?.child("inv_id")!!.text)
+                    }
+                    if(option.child("lock")!!.child("flag_id") != null)
+                    {
+                        println("has lock")
+                        temp.lock = Lock("flag", option.child("lock")?.child("flag_id")!!.text)
+                    }
+                }
 
                 root.addOption(temp)
             }
