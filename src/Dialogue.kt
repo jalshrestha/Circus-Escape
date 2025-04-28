@@ -10,13 +10,17 @@ class Dialogue(
     lateinit var file : Xml
     var flag : String? = null
     var item: String? = null
-    val enable = true
+    var enable = true
     var timeElapsed : Int = 0
     fun addOption( option : DialogueOption)
     {
         optionTexts.add(option)
     }
 
+    fun fullDialogue() : Boolean
+    {
+        return timeElapsed > textBody.length
+    }
     fun addTime()
     {
         if(timeElapsed <= textBody.length) timeElapsed++

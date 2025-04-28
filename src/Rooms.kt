@@ -33,12 +33,53 @@ abstract class RoomScene : Scene() {
     // New method for custom room initialization - to be overridden in subclasses
     open suspend fun SContainer.customInit() {}
 
+    fun makeOptionsVisible() {
+        if (!roomDialogue.enable) {
+            for (i in 0..dialogueButtons.size - 1) {
+                dialogueButtons.get(i).enabled = false
+                dialogueButtons.get(i).visible = false
+            }
+        }
+        else {
+            for (i in 0..dialogueButtons.size - 1) {
 
+                if (i > roomDialogue.optionTexts.size - 1) {
+                    dialogueButtons.get(i).enabled = false
+                    dialogueButtons.get(i).visible = false
+                } else {
+                    var option = roomDialogue.optionTexts.get(i)
+                    if (!option.hasLock()) {
+                        //dialogueButtons.get(i).text = option.text
+                        dialogueButtons.get(i).enabled = true
+                        dialogueButtons.get(i).visible = true
+                    } else {
+                        dialogueButtons.get(i).enabled = false
+                        dialogueButtons.get(i).visible = false
+
+                        if (option.lock?.type == "inventory" && Inventory.hasItem(option.lock?.id)) {
+                            // dialogueButtons.get(i).text = option.text
+                            dialogueButtons.get(i).enabled = true
+                            dialogueButtons.get(i).visible = true
+                            //Check if inventory has lock.id and if so, show the option
+                        }
+                        if (option.lock?.type == "flag" && flags.contains(option.lock?.id)) {
+                            // dialogueButtons.get(i).text = option.text
+                            dialogueButtons.get(i).enabled = true
+                            dialogueButtons.get(i).visible = true
+                            //Check if the room's list of flags has lock.id, and if so, show the option
+                        }
+                    }
+
+                }
+            }
+        }
+    }
 
     fun updateDialogue(buttonClicked : Int)
     {
         if(roomDialogue.optionTexts.get(buttonClicked).next == "End")
         {
+            roomDialogue.enable = false
             for (button in dialogueButtons)
             {
                 button.enabled = false
@@ -66,21 +107,27 @@ abstract class RoomScene : Scene() {
                 activeItems[roomDialogue.item]?.mouseEnabled = true
 
             }
+
             //Disabling buttons when the code is
             for (i in 0 .. dialogueButtons.size - 1)
             {
-
+                dialogueButtons.get(i).enabled = false
+                dialogueButtons.get(i).visible = false
                 if (i > roomDialogue.optionTexts.size - 1)
                 {
-                    dialogueButtons.get(i).enabled = false
-                    dialogueButtons.get(i).visible = false
+
                 }
                 else
+                {
+                    dialogueButtons.get(i).text = roomDialogue.optionTexts.get(i).text
+                }
+                /*
+                //else
                 {
                     var option = roomDialogue.optionTexts.get(i)
                     if(!option.hasLock())
                     {
-                        dialogueButtons.get(i).text = option.text
+
                         dialogueButtons.get(i).enabled = true
                         dialogueButtons.get(i).visible = true
                     }
@@ -105,6 +152,7 @@ abstract class RoomScene : Scene() {
                     }
 
                 }
+                */
             }
         }
 
@@ -127,15 +175,19 @@ abstract class RoomScene : Scene() {
 
         roomText = textBlock(
             RichTextData(roomDescription, color = Colors.WHITE),
-            size = Size(500f, 100f),
+            size = Size(500f, 200f),
             align = TextAlignment.CENTER
 
         ) {
             position(50, 100)
-            addFixedUpdater(40.timesPerSecond)
+            addFixedUpdater(80.timesPerSecond)
             {
                 roomDialogue.addTime()
                 roomText?.plainText = roomDialogue.getPartialText()
+                if(roomDialogue.fullDialogue())
+                {
+                    makeOptionsVisible()
+                }
             }
         }
 
@@ -173,7 +225,8 @@ abstract class RoomScene : Scene() {
             if(roomDialogue.optionTexts.size > i) //If there exists a current dialogue option
             {
                 button = uiButton(roomDialogue.optionTexts.get(i).text) {
-
+                    visible = false
+                    enabled = false
                     position( buttonNewX, 300)
                     onClick {
                         updateDialogue(i)
@@ -184,7 +237,8 @@ abstract class RoomScene : Scene() {
             else
             {
                 button = uiButton("Dummy") {
-
+                    visible = false
+                    enabled = false
                     position( buttonNewX, 300)
                     onClick {
                         updateDialogue(i)
@@ -195,18 +249,6 @@ abstract class RoomScene : Scene() {
             dialogueButtons.add(button)
             buttonNewX += (UIButton.DEFAULT_SIZE.width+buttonNewSpace)
         }
-
-        for (i in 0 .. dialogueButtons.size - 1) {
-            if (i > roomDialogue.optionTexts.size - 1) {
-                dialogueButtons.get(i).enabled = false
-                dialogueButtons.get(i).visible = false
-            } else {
-                dialogueButtons.get(i).text = roomDialogue.optionTexts.get(i).text
-                dialogueButtons.get(i).enabled = true
-                dialogueButtons.get(i).visible = true
-            }
-        }
-
 
         //updateScene()
         val buttonSpace = (width-(UIButton.DEFAULT_SIZE.width*roomExits.size))/(roomExits.size+2)
