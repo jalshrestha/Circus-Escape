@@ -272,6 +272,9 @@ abstract class RoomScene : Scene() {
     }
 }
 
+
+
+
 // Concrete room implementations
 class RoomOne : RoomScene() {
 
@@ -280,16 +283,22 @@ class RoomOne : RoomScene() {
     override var roomDescription: String = "Dummy"
 
     // Add room items
-    override val roomItems = listOf("Red Potion")
-    
+    override val roomItems = listOf("Stake", "Saw")
+
     // Override the customInit method to position item next to "You see:" text
     override suspend fun SContainer.customInit() {
         // Add a collectible potion to the room near the "You see:" text
-        activeItems = mutableMapOf("red_potion" to createCollectibleItem(
+        activeItems = mutableMapOf("stake" to createCollectibleItem(
             x = 150.0,
             y = 160.0,
-            itemId = "red_potion"
+            itemId = "stake"
+        ),
+        "saw" to createCollectibleItem(
+            x = 150.0,
+            y = 160.0,
+            itemId = "saw"
         ))
+
     }
     
 
@@ -298,6 +307,7 @@ class RoomOne : RoomScene() {
     )
 }
 
+
 class RoomTwo : RoomScene() {
     override val roomName = "Room Two"
     override var roomDescription = """
@@ -305,25 +315,13 @@ class RoomTwo : RoomScene() {
     """.trimIndent()
     override val roomXmlString = "room_2.xml"
 
-    // Add room items
-    override val roomItems = listOf("Book")
-    
-    // Override the customInit method to position item next to "You see:" text
-    override suspend fun SContainer.customInit() {
-        // Add a collectible book to the room near the "You see:" text
-        createCollectibleItem(
-            x = 150.0,
-            y = 160.0,
-            itemId = "book"
-        )
-    }
-    
-
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "North" to { sceneContainer.changeTo{ RoomNine() } },
         "West" to { sceneContainer.changeTo{ RoomThree() } },
+        "South" to { sceneContainer.changeTo{ RoomE() } },
     )
 }
+
 
 class RoomThree : RoomScene() {
     override val roomName = "Room Three"
@@ -332,21 +330,7 @@ class RoomThree : RoomScene() {
     """.trimIndent()
     override val roomXmlString = "room_3.xml"
 
-    // Add room items
-    override val roomItems = listOf("Green Potion")
-    
-    // Override the customInit method to position item next to "You see:" text
-    override suspend fun SContainer.customInit() {
-        // Add a collectible green potion to the room near the "You see:" text
-        createCollectibleItem(
-            x = 150.0,
-            y = 160.0,
-            itemId = "green_potion"
-        )
-    }
-    
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
-        "South" to { sceneContainer.changeTo{ RoomTwelve() } },
         "West" to { sceneContainer.changeTo{ RoomFour() } },
     )
 }
@@ -370,7 +354,7 @@ class RoomFive : RoomScene() {
     override val roomXmlString = "room_5.xml"
 
     // Add hammer to room items
-    override val roomItems = listOf("Hammer")
+    override val roomItems = listOf("Leg")
     
     // Override customInit to add the hammer collectible near the "You see:" text
     override suspend fun SContainer.customInit() {
@@ -378,14 +362,14 @@ class RoomFive : RoomScene() {
         createCollectibleItem(
             x = 150.0,
             y = 160.0,
-            itemId = "hammer"
+            itemId = "Leg"
         )
     }
     
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "North" to { sceneContainer.changeTo{ RoomSix() } },
-        "West" to { sceneContainer.changeTo{ RoomEleven() } },
         "East" to { sceneContainer.changeTo{ RoomTen() } },
+        "South" to { sceneContainer.changeTo{ RoomFour() } }
     )
 }
 
@@ -395,10 +379,12 @@ class RoomSix : RoomScene() {
         Add Description
     """.trimIndent()
     override val roomXmlString = "room_6.xml"
-//    override val roomExits = mapOf(
-//        "North" to { sceneContainer.changeTo{ DarkCaveEntrance() } },
-//        "East" to { sceneContainer.changeTo{ RiverBank() } }
-//    )
+
+    override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
+        "East" to { sceneContainer.changeTo{ RoomSeven() } },
+        "South" to { sceneContainer.changeTo{ RoomFive() } }
+    )
+
 }
 
 class RoomSeven : RoomScene() {
@@ -408,7 +394,9 @@ class RoomSeven : RoomScene() {
     """.trimIndent()
     override val roomXmlString = "room_7.xml"
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
-        "East" to { sceneContainer.changeTo{ RoomSeven() } },
+        "West" to { sceneContainer.changeTo{ RoomSix() } },
+        "East" to { sceneContainer.changeTo{ RoomEight() } },
+        "South" to { sceneContainer.changeTo{ RoomThirteen() } }
     )
 }
 
@@ -418,10 +406,12 @@ class RoomEight : RoomScene() {
         Add Description
     """.trimIndent()
     override val roomXmlString = "room_8.xml"
-//    override val roomExits = mapOf(
-//        "North" to { sceneContainer.changeTo{ DarkCaveEntrance() } },
-//        "East" to { sceneContainer.changeTo{ RiverBank() } }
-//    )
+
+    override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
+        "West" to { sceneContainer.changeTo{ RoomSeven() } },
+        "South" to { sceneContainer.changeTo{ RoomNine() } }
+    )
+
 }
 
 class RoomNine : RoomScene() {
@@ -431,8 +421,8 @@ class RoomNine : RoomScene() {
     """.trimIndent()
     override val roomXmlString = "room_9.xml"
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
-        "East" to { sceneContainer.changeTo{ RoomEight() } },
-        "South" to { sceneContainer.changeTo{ RoomThirteen() } },
+        "North" to { sceneContainer.changeTo{ RoomEight() } },
+        "South" to { sceneContainer.changeTo{ RoomTwo() } },
     )
 }
 
@@ -448,32 +438,61 @@ class RoomTen : RoomScene() {
 }
 
 
-class RoomEleven : RoomScene() {
-    override val roomName = "Room Eleven"
-    override var roomDescription = """
-        Add Description
-    """.trimIndent()
-    override val roomXmlString = "room_11.xml"
-
-}
-
-class RoomTwelve : RoomScene() {
-    override val roomName = "Room Twelve"
-    override var roomDescription = """
-        Add Description
-    """.trimIndent()
-    override val roomXmlString = "room_12.xml"
-
-}
-
 class RoomThirteen : RoomScene() {
     override val roomName = "Room Thirteen"
     override var roomDescription = """
         Add Description
     """.trimIndent()
+
     override val roomXmlString = "room_13.xml"
 
+
+    // Add room items
+    override val roomItems = listOf("Key")
+
+
+    // Override the customInit method to position item next to "You see:" text
+    override suspend fun SContainer.customInit() {
+        // Add a collectible green potion to the room near the "You see:" text
+        createCollectibleItem(
+            x = 150.0,
+            y = 160.0,
+            itemId = "key"
+        )
+    }
+
+    override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
+        "North" to { sceneContainer.changeTo{ RoomSeven() } },
+    )
+
+
 }
+
+
+class RoomE : RoomScene() {
+    override val roomName = "Room E"
+    override var roomDescription = """
+        Add Description
+    """.trimIndent()
+    override val roomXmlString = "room_e.xml"
+
+
+    // Add room items
+    override val roomItems = listOf("Marionette")
+
+    // Override the customInit method to position item next to "You see:" text
+    override suspend fun SContainer.customInit() {
+        // Add a collectible green potion to the room near the "You see:" text
+        createCollectibleItem(
+            x = 150.0,
+            y = 160.0,
+            itemId = "marionette"
+        )
+    }
+
+    override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
+        "North" to { sceneContainer.changeTo{ RoomTwo() } },
+    )
 
 class RoomFourteen : RoomScene() {
     override val roomName = "Room Fourteen"
@@ -481,7 +500,9 @@ class RoomFourteen : RoomScene() {
         Add Description
     """.trimIndent()
     override val roomXmlString = "room_14.xml"
+
 }
+
 
 class Flag (
     id : String ,

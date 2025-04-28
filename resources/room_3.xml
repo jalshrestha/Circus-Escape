@@ -25,16 +25,10 @@
 
             You move on for now.
 
-            Which direction do you want to go in?
-
         </dialogue>
         <option>
-            <string>Move West</string>
-            <target>west</target>
-        </option>
-        <option>
-            <string>Move East</string>
-            <target>east</target>
+            <string>Leave</string>
+            <target>End</target>
         </option>
     </start>
 

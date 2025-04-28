@@ -22,7 +22,7 @@
         </option>
         <option>
             <string>Leave</string>
-            <target>exit</target>
+            <target>End</target>
         </option>
     </start>
 
@@ -108,20 +108,5 @@
     </C>
 
 
-
-    <exit>
-        <dialogue>
-            Which direction do you want to go?
-
-        </dialogue>
-        <option>
-            <string>Move West</string>
-            <target>west</target>
-        </option>
-        <option>
-            <string>Move South</string>
-            <target>south</target>
-        </option>
-    </exit>
 
 </resources>

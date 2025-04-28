@@ -18,30 +18,16 @@
         </dialogue>
         <option>
             <string>Leave</string>
-            <target>A</target>
+            <target>End</target>
         </option>
         <option>
             <string>Open door</string>
             <target>B</target>
+            <lock>
+                <inv_id>marionette</inv_id>
+            </lock>
         </option>
     </start>
-
-
-
-    <A>
-        <dialogue>
-            Which direction do you want to go?
-
-        </dialogue>
-        <option>
-            <string>Move West</string>
-            <target>west</target>
-        </option>
-        <option>
-            <string>Move East</string>
-            <target>east</target>
-        </option>
-    </A>
 
 
 
@@ -55,10 +41,12 @@
 
             For a moment there is silence, before a distinct click could be heard. Soon the door creaked open.
 
+            Are you sure you want to enter the door to the south?
+
         </dialogue>
         <option>
             <string>Next</string>
-            <target>south</target>
+            <target>End</target>
         </option>
     </B>
 
