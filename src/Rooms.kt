@@ -14,6 +14,7 @@ import korlibs.math.geom.*
 import korlibs.io.file.std.*
 import korlibs.image.format.readBitmap
 import korlibs.io.async.*
+import korlibs.time.*
 
 // Base class for all rooms
 abstract class RoomScene : Scene() {
@@ -21,7 +22,7 @@ abstract class RoomScene : Scene() {
     abstract val roomName: String
     abstract val roomXmlString : String
     lateinit var roomDialogue : Dialogue
-    lateinit var roomText: TextBlock
+    var roomText: TextBlock? = null
     var flags : MutableList<String> = mutableListOf<String>()
     var dialogueButtons : ArrayList<UIButton> = ArrayList<UIButton>()
     var roomTransitionButtons : ArrayList<UIButton> = ArrayList<UIButton>()
@@ -49,11 +50,11 @@ abstract class RoomScene : Scene() {
                 button.enabled = true
                 button.visible = true
             }
-            roomText.text = RichTextData("Where would you like to go?", color = Colors.WHITE)
+            roomText?.text  = RichTextData("Where would you like to go?", color = Colors.WHITE)
         }
         else{
             roomDialogue.changeText(roomDialogue.optionTexts.get(buttonClicked).next)
-            roomText.text = RichTextData(roomDialogue.textBody, color = Colors.WHITE)
+            roomText?.plainText = roomDialogue.getPartialText()
 
             if (roomDialogue.flag != null)
             {
@@ -128,8 +129,14 @@ abstract class RoomScene : Scene() {
             RichTextData(roomDescription, color = Colors.WHITE),
             size = Size(500f, 100f),
             align = TextAlignment.CENTER
+
         ) {
             position(50, 100)
+            addFixedUpdater(40.timesPerSecond)
+            {
+                roomDialogue.addTime()
+                roomText?.plainText = roomDialogue.getPartialText()
+            }
         }
 
         // Add inventory button to each room
@@ -254,7 +261,7 @@ class RoomTwo : RoomScene() {
     override var roomDescription = """
         Add Description
     """.trimIndent()
-    override val roomXmlString = "room_1.xml"
+    override val roomXmlString = "room_2.xml"
 
     // Add room items
     override val roomItems = listOf("Book")
@@ -281,7 +288,7 @@ class RoomThree : RoomScene() {
     override var roomDescription = """
         Add Description
     """.trimIndent()
-    override val roomXmlString = "room_1.xml"
+    override val roomXmlString = "room_3.xml"
 
     // Add room items
     override val roomItems = listOf("Green Potion")
@@ -307,7 +314,7 @@ class RoomFour : RoomScene() {
     override var roomDescription = """
         Add Description
     """.trimIndent()
-    override val roomXmlString = "room_1.xml"
+    override val roomXmlString = "room_4.xml"
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "North" to { sceneContainer.changeTo{ RoomFive() } },
     )
@@ -318,7 +325,7 @@ class RoomFive : RoomScene() {
     override var roomDescription = """
         Add Description
     """.trimIndent()
-    override val roomXmlString = "room_1.xml"
+    override val roomXmlString = "room_5.xml"
 
     // Add hammer to room items
     override val roomItems = listOf("Hammer")
@@ -345,7 +352,7 @@ class RoomSix : RoomScene() {
     override var roomDescription = """
         Add Description
     """.trimIndent()
-    override val roomXmlString = "room_1.xml"
+    override val roomXmlString = "room_6.xml"
 //    override val roomExits = mapOf(
 //        "North" to { sceneContainer.changeTo{ DarkCaveEntrance() } },
 //        "East" to { sceneContainer.changeTo{ RiverBank() } }
@@ -357,7 +364,7 @@ class RoomSeven : RoomScene() {
     override var roomDescription = """
         Add Description
     """.trimIndent()
-    override val roomXmlString = "room_1.xml"
+    override val roomXmlString = "room_7.xml"
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "East" to { sceneContainer.changeTo{ RoomSeven() } },
     )
@@ -368,7 +375,7 @@ class RoomEight : RoomScene() {
     override var roomDescription = """
         Add Description
     """.trimIndent()
-    override val roomXmlString = "room_1.xml"
+    override val roomXmlString = "room_8.xml"
 //    override val roomExits = mapOf(
 //        "North" to { sceneContainer.changeTo{ DarkCaveEntrance() } },
 //        "East" to { sceneContainer.changeTo{ RiverBank() } }
@@ -380,7 +387,7 @@ class RoomNine : RoomScene() {
     override var roomDescription = """
         Add Description
     """.trimIndent()
-    override val roomXmlString = "room_1.xml"
+    override val roomXmlString = "room_9.xml"
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "East" to { sceneContainer.changeTo{ RoomEight() } },
         "South" to { sceneContainer.changeTo{ RoomThirteen() } },
@@ -392,7 +399,7 @@ class RoomTen : RoomScene() {
     override var roomDescription = """
         Add Description
     """.trimIndent()
-    override val roomXmlString = "room_1.xml"
+    override val roomXmlString = "room_10.xml"
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "Exit" to { sceneContainer.changeTo{ RoomEight() } }, // final area, win?
     )
@@ -404,7 +411,7 @@ class RoomEleven : RoomScene() {
     override var roomDescription = """
         Add Description
     """.trimIndent()
-    override val roomXmlString = "room_1.xml"
+    override val roomXmlString = "room_11.xml"
 
 }
 
@@ -413,7 +420,7 @@ class RoomTwelve : RoomScene() {
     override var roomDescription = """
         Add Description
     """.trimIndent()
-    override val roomXmlString = "room_1.xml"
+    override val roomXmlString = "room_12.xml"
 
 }
 
@@ -422,7 +429,7 @@ class RoomThirteen : RoomScene() {
     override var roomDescription = """
         Add Description
     """.trimIndent()
-    override val roomXmlString = "room_1.xml"
+    override val roomXmlString = "room_13.xml"
 
 }
 
@@ -431,7 +438,7 @@ class RoomFourteen : RoomScene() {
     override var roomDescription = """
         Add Description
     """.trimIndent()
-    override val roomXmlString = "room_1.xml"
+    override val roomXmlString = "room_14.xml"
 }
 
 class Flag (
