@@ -21,12 +21,12 @@ abstract class RoomScene : Scene() {
     abstract val roomName: String
     abstract val roomXmlString : String
     lateinit var roomDialogue : Dialogue
-    lateinit var roomText: Text
+    lateinit var roomText: TextBlock
+    var flags : MutableList<String> = mutableListOf<String>()
     var dialogueButtons : ArrayList<UIButton> = ArrayList<UIButton>()
-
     var roomTransitionButtons : ArrayList<UIButton> = ArrayList<UIButton>()
-
     open val roomItems: List<String> = emptyList()
+    lateinit var activeItems: MutableMap<String, Container>
     open fun getRoomExits(): Map<String, suspend () -> Unit> = emptyMap()
     
     // New method for custom room initialization - to be overridden in subclasses
@@ -49,15 +49,26 @@ abstract class RoomScene : Scene() {
                 button.enabled = true
                 button.visible = true
             }
-            roomText.text = "Where do you want to move?"
+            roomText.text = RichTextData("Where would you like to go?", color = Colors.WHITE)
         }
         else{
             roomDialogue.changeText(roomDialogue.optionTexts.get(buttonClicked).next)
-            roomText.text = roomDialogue.textBody
+            roomText.text = RichTextData(roomDialogue.textBody, color = Colors.WHITE)
 
+            if (roomDialogue.flag != null)
+            {
+                flags.add(roomDialogue.flag!!)
+            }
+            if (roomDialogue.item != null)
+            {
+                activeItems[roomDialogue.item]?.visible = true
+                activeItems[roomDialogue.item]?.mouseEnabled = true
+
+            }
             //Disabling buttons when the code is
             for (i in 0 .. dialogueButtons.size - 1)
             {
+
                 if (i > roomDialogue.optionTexts.size - 1)
                 {
                     dialogueButtons.get(i).enabled = false
@@ -65,9 +76,33 @@ abstract class RoomScene : Scene() {
                 }
                 else
                 {
-                    dialogueButtons.get(i).text = roomDialogue.optionTexts.get(i).text
-                    dialogueButtons.get(i).enabled = true
-                    dialogueButtons.get(i).visible = true
+                    var option = roomDialogue.optionTexts.get(i)
+                    if(!option.hasLock())
+                    {
+                        dialogueButtons.get(i).text = option.text
+                        dialogueButtons.get(i).enabled = true
+                        dialogueButtons.get(i).visible = true
+                    }
+                    else{
+                        dialogueButtons.get(i).enabled = false
+                        dialogueButtons.get(i).visible = false
+
+                        if(option.lock?.type  == "inventory" && Inventory.hasItem(option.lock?.id))
+                        {
+                            dialogueButtons.get(i).text = option.text
+                            dialogueButtons.get(i).enabled = true
+                            dialogueButtons.get(i).visible = true
+                            //Check if inventory has lock.id and if so, show the option
+                        }
+                        if(option.lock?.type == "flag" && flags.contains(option.lock?.id))
+                        {
+                            dialogueButtons.get(i).text = option.text
+                            dialogueButtons.get(i).enabled = true
+                            dialogueButtons.get(i).visible = true
+                            //Check if the room's list of flags has lock.id, and if so, show the option
+                        }
+                    }
+
                 }
             }
         }
@@ -89,16 +124,27 @@ abstract class RoomScene : Scene() {
         }
 
 
+        roomText = textBlock(
+            RichTextData(roomDescription, color = Colors.WHITE),
+            size = Size(500f, 100f),
+            align = TextAlignment.CENTER
+        ) {
+            position(50, 100)
+        }
+
         // Add inventory button to each room
         addInventoryButton(sceneContainer.stage)
 
 
+            /*
         roomText = text(roomDescription) {
+          
             position(50, 100)
             color = Colors.WHITE
             alignment = TextAlignment.CENTER
         }
-
+        */
+        /*
         if (roomItems.isNotEmpty()) {
             // Display "You see:" text
             text("You see:", textSize = 18.0) {
@@ -108,13 +154,13 @@ abstract class RoomScene : Scene() {
             
             // We don't need to display item icons here - they will be collectible items
         }
-
+        */
 
         var button : UIButton
-        val buttonNewSpace = (width-(UIButton.DEFAULT_SIZE.width*roomDialogue.optionTexts.size))/(roomDialogue.optionTexts.size+2)
+        val buttonNewSpace = (width-(UIButton.DEFAULT_SIZE.width*4))/(4+2)
         var buttonNewX = buttonNewSpace
 
-        for (i in 0 .. 2 )
+        for (i in 0 .. 3 )
         {
 
             if(roomDialogue.optionTexts.size > i) //If there exists a current dialogue option
@@ -190,11 +236,11 @@ class RoomOne : RoomScene() {
     // Override the customInit method to position item next to "You see:" text
     override suspend fun SContainer.customInit() {
         // Add a collectible potion to the room near the "You see:" text
-        createCollectibleItem(
+        activeItems = mutableMapOf("red_potion" to createCollectibleItem(
             x = 150.0,
             y = 160.0,
             itemId = "red_potion"
-        )
+        ))
     }
     
 
@@ -387,3 +433,8 @@ class RoomFourteen : RoomScene() {
     """.trimIndent()
     override val roomXmlString = "room_1.xml"
 }
+
+class Flag (
+    id : String ,
+    status : Boolean
+)

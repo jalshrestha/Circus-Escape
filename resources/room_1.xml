@@ -205,28 +205,10 @@
         </dialogue>
         <option>
             <string>Next</string>
-            <target>HH</target>
+            <target>G</target>
         </option>
-
+        <item>red_potion</item>
     </H>
-
-
-
-    <HH>
-        <dialogue>
-            Take the wooden stake?
-
-        </dialogue>
-        <option>
-            <string>Take it</string>
-            <target>G</target>
-        </option>
-        <option>
-            <string>Leave it</string>
-            <target>G</target>
-        </option>
-
-    </HH>
 
 
 
@@ -264,6 +246,9 @@
         <option>
             <string>Yes</string>
             <target>III</target>
+            <lock>
+                <inv_id>red_potion</inv_id>
+            </lock>
         </option>
         <option>
             <string>No</string>
@@ -287,6 +272,7 @@
             <string>Next</string>
             <target>G</target>
         </option>
+        <flag>Bird</flag>
 
     </III>
 
@@ -302,6 +288,13 @@
         <option>
             <string>Next</string>
             <target>G</target>
+        </option>
+        <option>
+            <string>Ask for help</string>
+            <target>K</target>
+            <lock>
+                <flag_id>Bird</flag_id>
+            </lock>
         </option>
 
     </J>
@@ -631,7 +624,7 @@
 
         <option>
             <string>Yes</string>
-            <target>north</target>
+            <target>End</target>
         </option>
         <option>
             <string>No</string>
