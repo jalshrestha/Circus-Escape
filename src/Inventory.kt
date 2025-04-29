@@ -123,10 +123,10 @@ suspend fun createInventoryView(stage: Container, onClose: () -> Unit): Containe
 // Create inventory button
 fun Container.addInventoryButton(stage: Stage?): View {
     var inventoryView: Container? = null
-    val buttonSize = 60.0
+    val buttonSize = 90.0
 
     return container {
-        position(this@addInventoryButton.width - buttonSize - 10.0, 15.0)
+        position(this@addInventoryButton.width - buttonSize - 10.0, -120.0)
 
         container {
             stage?.views?.launchAsap {

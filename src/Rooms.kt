@@ -109,18 +109,18 @@ abstract class RoomScene : Scene() {
 
             }
 
-            //Disabling buttons when the code is
+            //Hide all btns first
             for (i in 0 .. dialogueButtons.size - 1)
             {
                 dialogueButtons.get(i).enabled = false
                 dialogueButtons.get(i).visible = false
                 if (i > roomDialogue.optionTexts.size - 1)
                 {
-
+                    // No opts for this one - keep it hidden
                 }
                 else
                 {
-                    dialogueButtons.get(i).text = roomDialogue.optionTexts.get(i).text
+                    dialogueButtons.get(i).updateTextAndResize(roomDialogue.optionTexts.get(i).text)
                 }
                 /*
                 //else
@@ -167,20 +167,20 @@ abstract class RoomScene : Scene() {
         val roomExits = getRoomExits()
         // Common room layout
         text(roomName) {
-            position(50, 50)
-            scale(1.5)
+            position(150, -100)
+            scale(3.0)
             color = Colors.PURPLE
             alignment = TextAlignment.CENTER
         }
 
 
         roomText = textBlock(
-            RichTextData(roomDescription, color = Colors.WHITE),
-            size = Size(500f, 200f),
+            RichTextData(roomDescription, color = Colors.WHITE, textSize = 22.0),
+            size = Size(460f, 1000f),
             align = TextAlignment.TOP_LEFT
 
         ) {
-            position(50, 100)
+            position(50, 10)
             addFixedUpdater(120.timesPerSecond)
             {
                 roomDialogue.addTime()
@@ -217,18 +217,19 @@ abstract class RoomScene : Scene() {
         */
 
         var button : UIButton
-        val buttonNewSpace = (width-(UIButton.DEFAULT_SIZE.width*4))/(4+2)
-        var buttonNewX = buttonNewSpace
+        val buttonNewSpace = 715
+        var buttonNewY = buttonNewSpace
 
         for (i in 0 .. 3 )
         {
 
             if(roomDialogue.optionTexts.size > i) //If there exists a current dialogue option
             {
-                button = uiButton(roomDialogue.optionTexts.get(i).text) {
+                val buttonText = roomDialogue.optionTexts.get(i).text
+                button = dynamicButton(buttonText) {
                     visible = false
                     enabled = false
-                    position( buttonNewX, 300)
+                    position( 50, buttonNewY)
                     onClick {
                         updateDialogue(i)
                     }
@@ -237,10 +238,10 @@ abstract class RoomScene : Scene() {
 
             else
             {
-                button = uiButton("Dummy") {
+                button = dynamicButton("Dummy") {
                     visible = false
                     enabled = false
-                    position( buttonNewX, 300)
+                    position( 50, buttonNewY)
                     onClick {
                         updateDialogue(i)
                     }
@@ -248,14 +249,14 @@ abstract class RoomScene : Scene() {
             }
 
             dialogueButtons.add(button)
-            buttonNewX += (UIButton.DEFAULT_SIZE.width+buttonNewSpace)
+            buttonNewY += 75
         }
 
         //updateScene()
         val buttonSpace = (width-(UIButton.DEFAULT_SIZE.width*roomExits.size))/(roomExits.size+2)
         var buttonX = buttonSpace
         roomExits.forEach { (direction, action) ->
-             button = uiButton("Go $direction") {
+             button = dynamicButton("Go $direction") {
                 visible = false
                 enabled = false
                 position( buttonX, 400)
@@ -290,13 +291,13 @@ class RoomOne : RoomScene() {
     override suspend fun SContainer.customInit() {
         // Add a collectible potion to the room near the "You see:" text
         activeItems = mutableMapOf("stake" to createCollectibleItem(
-            x = 150.0,
-            y = 160.0,
+            x = 400.0,
+            y = 700.0,
             itemId = "stake"
         ),
         "saw" to createCollectibleItem(
-            x = 150.0,
-            y = 160.0,
+            x = 400.0,
+            y = 700.0,
             itemId = "saw"
         ))
 
@@ -361,8 +362,8 @@ class RoomFive : RoomScene() {
     override suspend fun SContainer.customInit() {
         // Add a collectible hammer to the room
         createCollectibleItem(
-            x = 150.0,
-            y = 160.0,
+            x = 400.0,
+            y = 700.0,
             itemId = "Leg"
         )
     }
@@ -456,8 +457,8 @@ class RoomThirteen : RoomScene() {
     override suspend fun SContainer.customInit() {
         // Add a collectible green potion to the room near the "You see:" text
         createCollectibleItem(
-            x = 150.0,
-            y = 160.0,
+            x = 400.0,
+            y = 700.0,
             itemId = "key"
         )
     }
@@ -485,8 +486,8 @@ class RoomE : RoomScene() {
     override suspend fun SContainer.customInit() {
         // Add a collectible green potion to the room near the "You see:" text
         createCollectibleItem(
-            x = 150.0,
-            y = 160.0,
+            x = 400.0,
+            y = 700.0,
             itemId = "marionette"
         )
     }
@@ -494,15 +495,6 @@ class RoomE : RoomScene() {
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "North" to { sceneContainer.changeTo { RoomTwo() } },
     )
-}
-
-class RoomFourteen : RoomScene() {
-    override val roomName = "Room Fourteen"
-    override var roomDescription = """
-        Add Description
-    """.trimIndent()
-    override val roomXmlString = "room_14.xml"
-
 }
 
 

@@ -1,10 +1,10 @@
 <resources>
     <start>
         <dialogue>
-            “S-so you’ve r-returned.”
-
-            “Indeed we have.”
-
+            “S-so you’ve r-returned.”&#xA;
+            &#xA;
+            “Indeed we have.”&#xA;
+            &#xA;
             “Y-you have my leg I p-presume?”
 
         </dialogue>
@@ -29,34 +29,47 @@
 
     <A>
         <dialogue>
-            “And what if we didn’t?”
+            “And what if we didn’t?”&#xA;
+            &#xA;
+            “N-no y-you have to ha-”&#xA;
+            &#xA;
+            “Don’t worry, oh broken one. We retrieved it. Calm down before I grow too bored of you.”&#xA;
+            &#xA;
+            “R-right…”&#xA;
+            &#xA;
+            The Marionette grabbed the leg and stuck it back on the amputated leg. It seemed to repair itself in seconds. A strange sight to see.&#xA;
+            &#xA;
+            With that, the Marionette stood for the first time since we met it. Even with its body still in disrepair it seemed stable enough.&#xA;
+            &#xA;
+            “Well we must be off.”&#xA;
 
-            “N-no y-you have to ha-”
 
-            “Don’t worry, oh broken one. We retrieved it. Calm down before I grow too bored of you.”
+        </dialogue>
+        <option>
+            <string>Next</string>
+            <target>AA</target>
+        </option>
 
-            “R-right…”
+    </A>
 
-            The Marionette grabbed the leg and stuck it back on the amputated leg. It seemed to repair itself in seconds. A strange sight to see.
 
-            With that, the Marionette stood for the first time since we met it. Even with its body still in disrepair it seemed stable enough.
+    <AA>
+        <dialogue>
 
-            “Well we must be off.”
-
-            “W-WAIT!” The Marionette shrieked annoyingly.
-
-            “I-I can h-help.”
-
-            “Oh?”
-
-            “B-bring me with y-you. I-I’m s-sure I can b-be of service.”
-
-            “Hmm…”
-
-            “Fine, but you will not speak a word unless spoken to.”
-
-            “R-right…”
-
+            “W-WAIT!” The Marionette shrieked annoyingly.&#xA;
+            &#xA;
+            “I-I can h-help.”&#xA;
+            &#xA;
+            “Oh?”&#xA;
+            &#xA;
+            “B-bring me with y-you. I-I’m s-sure I can b-be of service.”&#xA;
+            &#xA;
+            “Hmm…”&#xA;
+            &#xA;
+            “Fine, but you will not speak a word unless spoken to.”&#xA;
+            &#xA;
+            “R-right…”&#xA;
+            &#xA;
             Exit room?
 
         </dialogue>
@@ -65,7 +78,7 @@
             <target>End</target>
         </option>
         <item>marionette</item>
-    </A>
+    </AA>
 
 
 </resources>

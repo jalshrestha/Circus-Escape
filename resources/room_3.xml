@@ -1,28 +1,41 @@
 <resources>
     <start>
         <dialogue>
-            The hallway is nothing of note, though there is a strange door to the side.
+            The hallway is nothing of note, though there is a strange door to the side.&#xA;
+            &#xA;
+            Unlike the previous doors this one appears to be caged. Barred off from use.&#xA;
+            &#xA;
+            What surprised you the most was that this cage was metal rather than the wooden one you were personally acquainted with.&#xA;
+            &#xA;
+            You move closer to it. With each step you swear you can hear something. It becomes clearer and clearer until…&#xA;
+            &#xA;
+            You hear a growl.&#xA;
+            &#xA;
 
-            Unlike the previous doors this one appears to be caged. Barred off from use.
+        </dialogue>
+        <option>
+            <string>Next</string>
+            <target>A</target>
+        </option>
+    </start>
 
-            What surprised you the most was that this cage was metal rather than the wooden one you were personally acquainted with.
 
-            You move closer to it. With each step you swear you can hear something. It becomes clearer and clearer until…
 
-            You hear a growl.
+    <A>
+        <dialogue>
 
-            “Who are you?” The voice spat out. It was deep, layered, with an undercurrent of a beastly gravel.
-
-            Something was being kept here.
-
-            A prisoner like you, though you couldn’t quite be sure if for the same reasons.
-
-            “Travelers.” The Crow said simply in response. “We’re not looking for any trouble, so we’ll just be on our way now.”
-
-            “Good, no reason to stay long in a place like this.” The Beast responded.
-
-            It sounded sad saying those words. It sounded monstrous, but perhaps it truly was just trapped here like you were.
-
+            “Who are you?” The voice spat out. It was deep, layered, with an undercurrent of a beastly gravel.&#xA;
+            &#xA;
+            Something was being kept here.&#xA;
+            &#xA;
+            A prisoner like you, though you couldn’t quite be sure if for the same reasons.&#xA;
+            &#xA;
+            “Travelers.” The Crow said simply in response. “We’re not looking for any trouble, so we’ll just be on our way now.”&#xA;
+            &#xA;
+            “Good, no reason to stay long in a place like this.” The Beast responded.&#xA;
+            &#xA;
+            It sounded sad saying those words. It sounded monstrous, but perhaps it truly was just trapped here like you were.&#xA;
+            &#xA;
             You move on for now.
 
         </dialogue>
@@ -30,7 +43,7 @@
             <string>Leave</string>
             <target>End</target>
         </option>
-    </start>
+    </A>
 
 
 </resources>
