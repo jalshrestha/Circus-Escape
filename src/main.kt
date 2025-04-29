@@ -29,12 +29,13 @@ suspend fun main() = Korge(
 class TitleScene : Scene() {
     override suspend fun SContainer.sceneMain() {
         // Game title
-        text("MY TEXT ADVENTURE") {
-
-            position(views.virtualWidth / 2 , views.virtualHeight / 10)
-            scale(2.0) // Alternative to fontSize
-            color = Colors.WHITE
-            alignment = TextAlignment.CENTER
+        image(resourcesVfs["TEClogo.png"].readBitmap())
+        {
+            size(views.virtualWidth * 5/6, size.width /4)
+            position(views.virtualWidth * 1/12,views.virtualHeight * 1/10)
+            anchor = Anchor.TOP_LEFT
+            visible = true
+            alpha = .6
         }
 
         // Start game button
