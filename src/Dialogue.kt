@@ -41,14 +41,13 @@ class Dialogue(
 
             if (option.child("lock") != null)
             {
-                println("has lock")
+
                 if(option.child("lock")!!.child("inv_id") != null)
                 {
                     temp.lock = Lock("inventory", option.child("lock")?.child("inv_id")!!.text)
                 }
                 if(option.child("lock")!!.child("flag_id") != null)
                 {
-                    println("has lock")
                     temp.lock = Lock("flag", option.child("lock")?.child("flag_id")!!.text)
                 }
             }
@@ -75,7 +74,7 @@ class Dialogue(
 
 
             val file = resourcesVfs[roomXml].readXml()
-            val root: Dialogue = Dialogue(file.child("start")?.child("dialogue")!!.text)
+            val root = Dialogue(file.child("start")?.child("dialogue")!!.text)
             root.file = file
             for (option : Xml in file.child("start")!!.children("option"))
             {

@@ -92,7 +92,7 @@ abstract class RoomScene : Scene() {
                 button.enabled = true
                 button.visible = true
             }
-            roomText?.text  = RichTextData("Where would you like to go?", color = Colors.WHITE)
+            //roomText?.text  = RichTextData("Where would you like to go?", color = Colors.WHITE)
         }
         else{
             roomDialogue.changeText(roomDialogue.optionTexts.get(buttonClicked).next)
@@ -253,20 +253,22 @@ abstract class RoomScene : Scene() {
         }
 
         //updateScene()
+        buttonNewY = buttonNewSpace
+
         val buttonSpace = (width-(UIButton.DEFAULT_SIZE.width*roomExits.size))/(roomExits.size+2)
-        var buttonX = buttonSpace
+        //var buttonX = buttonSpace
         roomExits.forEach { (direction, action) ->
              button = dynamicButton("Go $direction") {
                 visible = false
                 enabled = false
-                position( buttonX, 400)
+                 position( 50, buttonNewY)
                 onClick {
                     action() // This is now properly suspended
                 }
 
             }
             roomTransitionButtons.add(button)
-            buttonX += (UIButton.DEFAULT_SIZE.width+buttonSpace)
+            buttonNewY += 75
         }
 
         // Call custom initialization for this room

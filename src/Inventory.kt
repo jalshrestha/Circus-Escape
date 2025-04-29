@@ -38,7 +38,6 @@ object Inventory {
     fun addItem(itemId: String) {
         if (availableItems.containsKey(itemId) && _items.size < GRID_COLS * GRID_ROWS) {
             _items.add(itemId)
-            println("Added '$itemId' to inventory")
         }
     }
 
