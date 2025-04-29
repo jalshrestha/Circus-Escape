@@ -175,7 +175,7 @@ abstract class RoomScene : Scene() {
 
 
         roomText = textBlock(
-            RichTextData(roomDescription, color = Colors.WHITE, textSize = 22.0),
+            RichTextData(roomDescription, color = Colors.WHITE, textSize = 21.0),
             size = Size(460f, 1000f),
             align = TextAlignment.TOP_LEFT
 
@@ -217,7 +217,7 @@ abstract class RoomScene : Scene() {
         */
 
         var button : UIButton
-        val buttonNewSpace = 715
+        val buttonNewSpace = 695
         var buttonNewY = buttonNewSpace
 
         for (i in 0 .. 3 )
