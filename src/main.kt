@@ -61,8 +61,10 @@ class GameScene : Scene() {
             "image1.png" to
                 image(resourcesVfs["image1.png"].readBitmap())
                 {
-                    size(views.actualWidth, views.actualHeight)
-                    position(0,-(views.actualHeight - views.virtualHeight)/2)
+                    size(views.virtualWidth, views.virtualHeight+500)
+                    //size(views.actualWidth, views.actualHeight)
+                    position(0,-250)
+                    //position(0,-(views.actualHeight - views.virtualHeight)/2)
                     anchor = Anchor.TOP_LEFT
                     visible = true
                     alpha = .6
@@ -70,8 +72,8 @@ class GameScene : Scene() {
             "image2.png" to
                 image(resourcesVfs["image2.png"].readBitmap())
                 {
-                    size(views.actualWidth, views.actualHeight)
-                    position(0,-(views.actualHeight - views.virtualHeight)/2)
+                    size(views.virtualWidth, views.virtualHeight+500)
+                    position(0,-250)
                     anchor = Anchor.TOP_LEFT
                     visible = false
                     alpha = .6
@@ -79,8 +81,8 @@ class GameScene : Scene() {
             "image3.png" to
                 image(resourcesVfs["image3.png"].readBitmap())
                 {
-                    size(views.actualWidth, views.actualHeight)
-                    position(0,-(views.actualHeight - views.virtualHeight)/2)
+                    size(views.virtualWidth, views.virtualHeight+500)
+                    position(0,-250)
                     anchor = Anchor.TOP_LEFT
                     visible = false
                     alpha = .6
@@ -88,8 +90,8 @@ class GameScene : Scene() {
             "image4.png" to
                 image(resourcesVfs["image4.png"].readBitmap())
                 {
-                    size(views.actualWidth, views.actualHeight)
-                    position(0,-(views.actualHeight - views.virtualHeight)/2)
+                    size(views.virtualWidth, views.virtualHeight+500)
+                    position(0,-250)
                     anchor = Anchor.TOP_LEFT
                     visible = false
                     alpha = .6

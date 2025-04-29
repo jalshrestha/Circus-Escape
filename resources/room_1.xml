@@ -540,10 +540,6 @@
             <string>Next</string>
             <target>M5A</target>
         </option>
-        <option>
-            <string>Decline</string>
-            <target>M6</target>
-        </option>
 
     </M5>
 

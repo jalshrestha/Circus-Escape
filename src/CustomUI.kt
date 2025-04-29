@@ -32,10 +32,10 @@ fun calculateButtonWidth(text: String): Double {
         text.length in 17..20 -> 280.0
         // Long txt like "Why can't I see anything?"
         text.length in 21..25 -> 290.0
-        text.length in 26..30 -> 400.0
+        text.length in 26..30 -> 380.0
         
         // Super long - give it lots of room
-        else -> 600.0
+        else -> 500.0
     }
 }
 
