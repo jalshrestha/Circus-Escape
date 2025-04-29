@@ -181,7 +181,7 @@ abstract class RoomScene : Scene() {
 
         ) {
             position(50, 10)
-            addFixedUpdater(120.timesPerSecond)
+            addFixedUpdater(80.timesPerSecond)
             {
                 roomDialogue.addTime()
                 roomText?.plainText = roomDialogue.getPartialText()
