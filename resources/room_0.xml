@@ -49,6 +49,7 @@
             <string>Next</string>
             <target>B</target>
         </option>
+        <flag>image2.png</flag>
     </A>
 
 
@@ -76,6 +77,7 @@
             <string>What’s it to you?</string>
             <target>C</target>
         </option>
+        <flag>image3.png</flag>
     </B>
 
 
@@ -166,6 +168,7 @@
             <string>I was bored</string>
             <target>G</target>
         </option>
+        <flag>image4.png</flag>
     </F>
 
 

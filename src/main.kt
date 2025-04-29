@@ -56,21 +56,45 @@ class GameScene : Scene() {
 
     override suspend fun SContainer.sceneMain() {
         // Story text container
-        val imageMap : MutableMap<String, Bitmap> = mutableMapOf(
-            "image1.png" to resourcesVfs["image1.png"].readBitmap(),
-            "image2.png" to resourcesVfs["image2.png"].readBitmap(),
-            "image3.png" to resourcesVfs["image3.png"].readBitmap(),
-            "image4.png" to resourcesVfs["image4.png"].readBitmap()
+        val imageMap : MutableMap<String, Image> = mutableMapOf(
+            "image1.png" to
+                image(resourcesVfs["image1.png"].readBitmap())
+                {
+                    size(views.actualWidth, views.actualHeight)
+                    position(0,-(views.actualHeight - views.virtualHeight)/2)
+                    anchor = Anchor.TOP_LEFT
+                    visible = true
+                    alpha = .6
+                },
+            "image2.png" to
+                image(resourcesVfs["image2.png"].readBitmap())
+                {
+                    size(views.actualWidth, views.actualHeight)
+                    position(0,-(views.actualHeight - views.virtualHeight)/2)
+                    anchor = Anchor.TOP_LEFT
+                    visible = false
+                    alpha = .6
+                },
+            "image3.png" to
+                image(resourcesVfs["image3.png"].readBitmap())
+                {
+                    size(views.actualWidth, views.actualHeight)
+                    position(0,-(views.actualHeight - views.virtualHeight)/2)
+                    anchor = Anchor.TOP_LEFT
+                    visible = false
+                    alpha = .6
+                },
+            "image4.png" to
+                image(resourcesVfs["image4.png"].readBitmap())
+                {
+                    size(views.actualWidth, views.actualHeight)
+                    position(0,-(views.actualHeight - views.virtualHeight)/2)
+                    anchor = Anchor.TOP_LEFT
+                    visible = false
+                    alpha = .6
+                },
         )
 
-        var background = imageMap["image1.png"]?.let {
-            image(it) {
-                size(views.actualWidth, views.actualHeight)
-                position(0,-(views.actualHeight - views.virtualHeight)/2)
-                anchor = Anchor.TOP_LEFT
-                alpha = .6
-            }
-        }
 
         var introDialogue : Dialogue = Dialogue.create("room_0.xml")
         var textBody = introDialogue.textBody
@@ -119,6 +143,15 @@ class GameScene : Scene() {
                     {
                         introDialogue.changeText(introDialogue.optionTexts.get(0).next)
                         storyText?.plainText = introDialogue.getPartialText()
+                        if (introDialogue.flag != null)
+                        {
+                            for (image in imageMap.values)
+                            {
+                                image.visible = false
+                            }
+                            imageMap[introDialogue.flag]?.visible = true
+                            
+                        }
                         for (i in 0 .. dialogueButtons.size - 1) {
                             dialogueButtons.get(i).enabled = false
                             dialogueButtons.get(i).visible = false
