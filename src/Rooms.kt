@@ -167,10 +167,10 @@ abstract class RoomScene : Scene() {
         val roomExits = getRoomExits()
         // Common room layout
         text(roomName) {
-            position(150, -100)
+            position(50, -100)
             scale(3.0)
             color = Colors.PURPLE
-            alignment = TextAlignment.CENTER
+            alignment = TextAlignment.LEFT
         }
 
 
@@ -282,7 +282,7 @@ abstract class RoomScene : Scene() {
 // Concrete room implementations
 class RoomOne : RoomScene() {
 
-    override val roomName = "Room One"
+    override val roomName = "Cage"
     override val roomXmlString = "room_1.xml"
     override var roomDescription: String = "Dummy"
 
@@ -313,7 +313,7 @@ class RoomOne : RoomScene() {
 
 
 class RoomTwo : RoomScene() {
-    override val roomName = "Room Two"
+    override val roomName = "Corner Hallway"
     override var roomDescription = """
         Add Description
     """.trimIndent()
@@ -328,7 +328,7 @@ class RoomTwo : RoomScene() {
 
 
 class RoomThree : RoomScene() {
-    override val roomName = "Room Three"
+    override val roomName = "South Hallway"
     override var roomDescription = """
         Add Description
     """.trimIndent()
@@ -340,7 +340,7 @@ class RoomThree : RoomScene() {
 }
 
 class RoomFour : RoomScene() {
-    override val roomName = "Room Four"
+    override val roomName = "South Practice Room"
     override var roomDescription = """
         Add Description
     """.trimIndent()
@@ -351,7 +351,7 @@ class RoomFour : RoomScene() {
 }
 
 class RoomFive : RoomScene() {
-    override val roomName = "Room Five"
+    override val roomName = "Main Hall"
     override var roomDescription = """
         Add Description
     """.trimIndent()
@@ -378,7 +378,7 @@ class RoomFive : RoomScene() {
 }
 
 class RoomSix : RoomScene() {
-    override val roomName = "Room Six"
+    override val roomName = "North Practice Room"
     override var roomDescription = """
         Add Description
     """.trimIndent()
@@ -392,7 +392,7 @@ class RoomSix : RoomScene() {
 }
 
 class RoomSeven : RoomScene() {
-    override val roomName = "Room Seven"
+    override val roomName = "North Hallway"
     override var roomDescription = """
         Add Description
     """.trimIndent()
@@ -405,7 +405,7 @@ class RoomSeven : RoomScene() {
 }
 
 class RoomEight : RoomScene() {
-    override val roomName = "Room Eight"
+    override val roomName = "Bedrooms"
     override var roomDescription = """
         Add Description
     """.trimIndent()
@@ -419,7 +419,7 @@ class RoomEight : RoomScene() {
 }
 
 class RoomNine : RoomScene() {
-    override val roomName = "Room Nine"
+    override val roomName = "Backstage"
     override var roomDescription = """
         Add Description
     """.trimIndent()
@@ -431,7 +431,7 @@ class RoomNine : RoomScene() {
 }
 
 class RoomTen : RoomScene() {
-    override val roomName = "Room Ten"
+    override val roomName = "Main Stage"
     override var roomDescription = """
         Add Description
     """.trimIndent()
@@ -443,7 +443,7 @@ class RoomTen : RoomScene() {
 
 
 class RoomThirteen : RoomScene() {
-    override val roomName = "Room Thirteen"
+    override val roomName = "Locked Room"
     override var roomDescription = """
         Add Description
     """.trimIndent()
@@ -474,7 +474,7 @@ class RoomThirteen : RoomScene() {
 
 
 class RoomE : RoomScene() {
-    override val roomName = "Room E"
+    override val roomName = "Cage"
     override var roomDescription = """
         Add Description
     """.trimIndent()
