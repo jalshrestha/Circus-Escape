@@ -1,4 +1,5 @@
 //package edu.nku.groupapp
+import korlibs.image.bitmap.*
 import korlibs.time.*
 import korlibs.korge.*
 import korlibs.korge.scene.*
@@ -55,13 +56,22 @@ class GameScene : Scene() {
 
     override suspend fun SContainer.sceneMain() {
         // Story text container
-        val bitmap = resourcesVfs["image1.png"].readBitmap()
-        image(bitmap) {
-            size(views.actualWidth, views.actualHeight)
-            position(0,-(views.actualHeight - views.virtualHeight)/2)
-            anchor = Anchor.TOP_LEFT
-            alpha = .6
+        val imageMap : MutableMap<String, Bitmap> = mutableMapOf(
+            "image1.png" to resourcesVfs["image1.png"].readBitmap(),
+            "image2.png" to resourcesVfs["image2.png"].readBitmap(),
+            "image3.png" to resourcesVfs["image3.png"].readBitmap(),
+            "image4.png" to resourcesVfs["image4.png"].readBitmap()
+        )
+
+        var background = imageMap["image1.png"]?.let {
+            image(it) {
+                size(views.actualWidth, views.actualHeight)
+                position(0,-(views.actualHeight - views.virtualHeight)/2)
+                anchor = Anchor.TOP_LEFT
+                alpha = .6
+            }
         }
+
         var introDialogue : Dialogue = Dialogue.create("room_0.xml")
         var textBody = introDialogue.textBody
         var dialogueButtons : ArrayList<UIButton> = ArrayList<UIButton>()
