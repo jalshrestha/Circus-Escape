@@ -1,13 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
 <resources>
     <start>
         <dialogue>
-            Until…
+            Until… &#xA;
 
-            “Hello.”
+            “Hello.”&#xA;
 
-            “Who are you?”
+            “Who are you?”&#xA;
 
-            A voice said.
+            A voice said.&#xA;
 
             “Are you awake?”
 
@@ -111,8 +112,6 @@
             “Certainly not easily, if that's what you’re asking.”
 
             “I can help you if you want, but I require something in exchange.”
-
-
           
         </dialogue>
         <option>
@@ -207,7 +206,7 @@
             <string>Next</string>
             <target>G</target>
         </option>
-        <item>red_potion</item>
+        <item>stake</item>
     </H>
 
 
@@ -247,7 +246,7 @@
             <string>Yes</string>
             <target>III</target>
             <lock>
-                <inv_id>red_potion</inv_id>
+                <inv_id>stake</inv_id>
             </lock>
         </option>
         <option>
@@ -272,7 +271,7 @@
             <string>Next</string>
             <target>G</target>
         </option>
-        <flag>Bird</flag>
+        <flag>Crow</flag>
 
     </III>
 
@@ -293,7 +292,7 @@
             <string>Ask for help</string>
             <target>K</target>
             <lock>
-                <flag_id>Bird</flag_id>
+                <flag_id>Crow</flag_id>
             </lock>
         </option>
 
@@ -583,15 +582,13 @@
 
             With the Marionette removed from the table the cloth could now be torn off the table. It revealed a saw trick with a small hand saw sitting on top.
 
-            Take the saw?
-
         </dialogue>
 
         <option>
             <string>Yes</string>
             <target>M8</target>
         </option>
-
+        <item>saw</item>
     </M7>
 
 

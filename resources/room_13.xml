@@ -3,17 +3,12 @@
         <dialogue>
             Entering the room you see a key hanging on a hook in the corner.
 
-            Retrieve key?
-
         </dialogue>
         <option>
-            <string>Yes</string>
+            <string>Next</string>
             <target>A</target>
         </option>
-        <option>
-            <string>No</string>
-            <target>north</target>
-        </option>
+        <item>key</item>
     </start>
 
 
@@ -29,7 +24,7 @@
         </dialogue>
         <option>
             <string>Go back</string>
-            <target>north</target>
+            <target>End</target>
         </option>
     </A>
 

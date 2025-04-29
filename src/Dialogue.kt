@@ -1,5 +1,7 @@
 import korlibs.io.file.std.*
 import korlibs.io.serialization.xml.*
+import korlibs.time.*
+import kotlin.time.*
 
 
 class Dialogue(
@@ -8,15 +10,29 @@ class Dialogue(
     lateinit var file : Xml
     var flag : String? = null
     var item: String? = null
-    val enable = true
+    var enable = true
+    var timeElapsed : Int = 0
     fun addOption( option : DialogueOption)
     {
         optionTexts.add(option)
     }
 
+    fun fullDialogue() : Boolean
+    {
+        return timeElapsed > textBody.length
+    }
+    fun addTime()
+    {
+        if(timeElapsed <= textBody.length) timeElapsed++
+    }
+
+    fun getPartialText(): String {
+        if(timeElapsed > textBody.length) return textBody
+        return textBody.substring(0, timeElapsed)
+    }
     fun changeText(nextString : String)
     {
-
+        timeElapsed = 0
         textBody = file.child(nextString)?.child("dialogue")!!.text
         optionTexts.clear()
         for (option : Xml in file.child(nextString)!!.children("option"))
@@ -64,7 +80,19 @@ class Dialogue(
             for (option : Xml in file.child("start")!!.children("option"))
             {
                 var temp : DialogueOption = DialogueOption(option.child("string")!!.text, option.child("target")!!.text)
-
+                if (option.child("lock") != null)
+                {
+                    println("has lock")
+                    if(option.child("lock")!!.child("inv_id") != null)
+                    {
+                        temp.lock = Lock("inventory", option.child("lock")?.child("inv_id")!!.text)
+                    }
+                    if(option.child("lock")!!.child("flag_id") != null)
+                    {
+                        println("has lock")
+                        temp.lock = Lock("flag", option.child("lock")?.child("flag_id")!!.text)
+                    }
+                }
 
                 root.addOption(temp)
             }

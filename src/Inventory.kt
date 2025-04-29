@@ -21,10 +21,11 @@ object Inventory {
     const val GRID_SPACING = 5.0
 
     val availableItems = mapOf(
-        "red_potion" to InventoryItem("red_potion", "Red Pot", "RedPotion.png"),
-        "green_potion" to InventoryItem("green_potion", "Green Pot", "GreenPotion.png"),
-        "book" to InventoryItem("book", "Book", "Books.png"),
-        "hammer" to InventoryItem("hammer", "Hammer", "Hammer.jpg")
+        "stake" to InventoryItem("stake", "Stake", "stake.png"),
+        "saw" to InventoryItem("saw", "Saw", "saw.png"),
+        "marionette" to InventoryItem("marionette", "Marionette", "marionette.png"),
+        "leg" to InventoryItem("leg", "Leg", "leg.png"),
+        "key" to InventoryItem("key", "Key", "key.png")
     )
 
     private val _items = mutableListOf<String>()
