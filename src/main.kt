@@ -39,7 +39,7 @@ class TitleScene : Scene() {
         }
 
         // Start game button
-        uiButton("START GAME") {
+        dynamicButton("START GAME") {
             position((views.virtualWidth / 2) - (size.width /2), (views.virtualHeight / 10) * 9 )
             onClick {
                 sceneContainer.changeTo{ GameScene() }
@@ -131,7 +131,7 @@ class GameScene : Scene() {
         var buttonNewY = buttonNewSpace
 
         for (i in 0 .. 3 ) {
-            var button = uiButton("Dummy") {
+            var button = dynamicButton("Dummy") {
                 visible = false
                 enabled = false
                 position( 50, buttonNewY)
@@ -159,7 +159,7 @@ class GameScene : Scene() {
                             if (i > introDialogue.optionTexts.size - 1) {
 
                             } else {
-                                dialogueButtons.get(i).text = introDialogue.optionTexts.get(i).text
+                                dialogueButtons.get(i).updateTextAndResize(introDialogue.optionTexts.get(i).text)
                             }
                         }
                     }

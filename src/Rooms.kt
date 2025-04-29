@@ -109,18 +109,18 @@ abstract class RoomScene : Scene() {
 
             }
 
-            //Disabling buttons when the code is
+            //Hide all btns first
             for (i in 0 .. dialogueButtons.size - 1)
             {
                 dialogueButtons.get(i).enabled = false
                 dialogueButtons.get(i).visible = false
                 if (i > roomDialogue.optionTexts.size - 1)
                 {
-
+                    // No opts for this one - keep it hidden
                 }
                 else
                 {
-                    dialogueButtons.get(i).text = roomDialogue.optionTexts.get(i).text
+                    dialogueButtons.get(i).updateTextAndResize(roomDialogue.optionTexts.get(i).text)
                 }
                 /*
                 //else
@@ -225,7 +225,8 @@ abstract class RoomScene : Scene() {
 
             if(roomDialogue.optionTexts.size > i) //If there exists a current dialogue option
             {
-                button = uiButton(roomDialogue.optionTexts.get(i).text) {
+                val buttonText = roomDialogue.optionTexts.get(i).text
+                button = dynamicButton(buttonText) {
                     visible = false
                     enabled = false
                     position( 50, buttonNewY)
@@ -237,7 +238,7 @@ abstract class RoomScene : Scene() {
 
             else
             {
-                button = uiButton("Dummy") {
+                button = dynamicButton("Dummy") {
                     visible = false
                     enabled = false
                     position( 50, buttonNewY)
@@ -255,7 +256,7 @@ abstract class RoomScene : Scene() {
         val buttonSpace = (width-(UIButton.DEFAULT_SIZE.width*roomExits.size))/(roomExits.size+2)
         var buttonX = buttonSpace
         roomExits.forEach { (direction, action) ->
-             button = uiButton("Go $direction") {
+             button = dynamicButton("Go $direction") {
                 visible = false
                 enabled = false
                 position( buttonX, 400)
