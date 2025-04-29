@@ -1,16 +1,16 @@
 <resources>
     <start>
         <dialogue>
-            You’ve been traveling for a long time.
-
-            You’re not quite sure how long anymore, but you can’t stop now.
-
-            You left for one reason and one reason only: to find where you belong.
-
-            You can’t stop moving until you do.
-
-            You’ve seen many places, and many places have welcomed you with open arms, but nowhere has felt quite right.
-
+            You’ve been traveling for a long time.&#xA;
+            &#xA;
+            You’re not quite sure how long anymore, but you can’t stop now.&#xA;
+            &#xA;
+            You left for one reason and one reason only: to find where you belong.&#xA;
+            &#xA;
+            You can’t stop moving until you do.&#xA;
+            &#xA;
+            You’ve seen many places, and many places have welcomed you with open arms, but nowhere has felt quite right.&#xA;
+            &#xA;
             So you travel onward wondering where your feet will take you next.
 
         </dialogue>
@@ -24,24 +24,24 @@
 
     <A>
         <dialogue>
-            And after years and years here you are now. In a small village with no name to itself.
-
-            And it is in this no name place that you have now found somewhere to rest your weary body.
-
-            After days of travel you needed a break.
-
-            But even the smallest of breaks can lead to boredom.
-
-            When a goal no longer sits in front of you it's hard to find what to do next.
-
-            The poster in your hands gives you pause.
-
-            Perhaps this is it.
-
-            A nice reprieve from your travels.
-
-            A traveling circus.
-
+            And after years and years here you are now. In a small village with no name to itself.&#xA;
+            &#xA;
+            And it is in this no name place that you have now found somewhere to rest your weary body.&#xA;
+            &#xA;
+            After days of travel you needed a break.&#xA;
+            &#xA;
+            But even the smallest of breaks can lead to boredom.&#xA;
+            &#xA;
+            When a goal no longer sits in front of you it's hard to find what to do next.&#xA;
+            &#xA;
+            The poster in your hands gives you pause.&#xA;
+            &#xA;
+            Perhaps this is it.&#xA;
+            &#xA;
+            A nice reprieve from your travels.&#xA;
+            &#xA;
+            A traveling circus.&#xA;
+            &#xA;
             You’re sure it's bound to be quite the show.
 
         </dialogue>
@@ -55,12 +55,12 @@
 
     <B>
         <dialogue>
-            The circus curtains sit in front of you, and in front of them sits a black cat on a barrel.
-
-            The cat wears a collar that almost looks like a chain.
-
-            “Are you here for the circus?”
-
+            The circus curtains sit in front of you, and in front of them sits a black cat on a barrel.&#xA;
+            &#xA;
+            The cat wears a collar that almost looks like a chain.&#xA;
+            &#xA;
+            “Are you here for the circus?”&#xA;
+            &#xA;
             The cat wondered.
 
         </dialogue>
@@ -82,14 +82,14 @@
 
     <C>
         <dialogue>
-            “Hmmm… judging by that response I really doubt you know what you’re in for.”
-
-            The cat teased.
-
-            “Are you perhaps a traveler?”
-
-            “If you are, I’d be very careful if I were you.”
-
+            “Hmmm… judging by that response I really doubt you know what you’re in for.”&#xA;
+            &#xA;
+            The cat teased.&#xA;
+            &#xA;
+            “Are you perhaps a traveler?”&#xA;
+            &#xA;
+            “If you are, I’d be very careful if I were you.”&#xA;
+            &#xA;
             “You may not be able to leave once you step inside…”
 
         </dialogue>
@@ -107,18 +107,18 @@
 
     <D>
         <dialogue>
-            “You’re quite the funny fellow.”
-
-            “Do you think a freak like myself would lie to you?”
-
-            “Where would the reason be in that?”
-
-            “This is simply a friendly warning to a kindred spirit.”
-
-            “Do not go inside.”
-
-            The cat’s previous teasing tone dissipated in favor of seriousness. You don’t believe it's silly warning, but… you also can’t help but feel a weight under those words.
-
+            “You’re quite the funny fellow.”&#xA;
+            &#xA;
+            “Do you think a freak like myself would lie to you?”&#xA;
+            &#xA;
+            “Where would the reason be in that?”&#xA;
+            &#xA;
+            “This is simply a friendly warning to a kindred spirit.”&#xA;
+            &#xA;
+            “Do not go inside.”&#xA;
+            &#xA;
+            The cat’s previous teasing tone dissipated in favor of seriousness. You don’t believe it's silly warning, but… you also can’t help but feel a weight under those words.&#xA;
+            &#xA;
             The cat wanders off, leaving you with one choice.
 
         </dialogue>
@@ -132,14 +132,14 @@
 
     <E>
         <dialogue>
-            You’re not sure why, but…
-
-            It was never really a choice.
-
-            You always wanted this.
-
-            And you would see it through.
-
+            You’re not sure why, but…&#xA;
+            &#xA;
+            It was never really a choice.&#xA;
+            &#xA;
+            You always wanted this.&#xA;
+            &#xA;
+            And you would see it through.&#xA;
+            &#xA;
             Just something in your gut… told you, you had to.
 
         </dialogue>
@@ -153,8 +153,8 @@
 
     <F>
         <dialogue>
-            “Why hello there.”
-
+            “Why hello there.”&#xA;
+            &#xA;
             “What brings you to my circus, strange traveler?”
 
         </dialogue>
@@ -172,14 +172,14 @@
 
     <G>
         <dialogue>
-            “Curiosity is it?”
-
-            “No… I think it's much more.”
-
-            “You may not see it sir, but I do.”
-
-            “Now let me ask you this…”
-
+            “Curiosity is it?”&#xA;
+            &#xA;
+            “No… I think it's much more.”&#xA;
+            &#xA;
+            “You may not see it sir, but I do.”&#xA;
+            &#xA;
+            “Now let me ask you this…”&#xA;
+            &#xA;
             “What do you want in life?”
 
         </dialogue>
@@ -201,38 +201,51 @@
 
     <H>
         <dialogue>
-            “Hmm… I see, I see.”
+            “Hmm… I see, I see.”&#xA;
+            &#xA;
+            “You're a vagabond, is it?”&#xA;
+            &#xA;
+            “You have no home, or place to go, you just wander.”&#xA;
+            &#xA;
+            “But you don’t want that anymore.”&#xA;
+            &#xA;
+            “You know…”&#xA;
+            &#xA;
+            “You're not all that different from myself.”&#xA;
+            &#xA;
+            “You see I was looking for a purpose too.”&#xA;
+            &#xA;
+            “It can be so lonely, not having a reason to live.”&#xA;
 
-            “You're a vagabond, is it?”
 
-            “You have no home, or place to go, you just wander.”
+        </dialogue>
+        <option>
+            <string>Next</string>
+            <target>HH</target>
+        </option>
 
-            “But you don’t want that anymore.”
+    </H>
 
-            “You know…”
 
-            “You're not all that different from myself.”
+    <HH>
+        <dialogue>
 
-            “You see I was looking for a purpose too.”
-
-            “It can be so lonely, not having a reason to live.”
-
-            “You see so many with their reasons, leaving you alone to be nothing but a creation made on a whim.”
-
-            “I wasn’t made to be anything. Perhaps that's why I’m here now.”
-
-            “And perhaps that's why you’re here now too.”
-
-            “To create your purpose.”
-
-            “Well, no need to search anymore.”
-
-            “Don’t worry.”
-
-            “No, I have the perfect one for you.”
-
-            “Please,”
-
+            “You see so many with their reasons, leaving you alone to be nothing but a creation made on a whim.”&#xA;
+            &#xA;
+            “I wasn’t made to be anything. Perhaps that's why I’m here now.”&#xA;
+            &#xA;
+            “And perhaps that's why you’re here now too.”&#xA;
+            &#xA;
+            “To create your purpose.”&#xA;
+            &#xA;
+            “Well, no need to search anymore.”&#xA;
+            &#xA;
+            “Don’t worry.”&#xA;
+            &#xA;
+            “No, I have the perfect one for you.”&#xA;
+            &#xA;
+            “Please,”&#xA;
+            &#xA;
             “Join my circus.”
 
         </dialogue>
@@ -248,17 +261,17 @@
             <string>Yes</string>
             <target>I</target>
         </option>
-    </H>
+    </HH>
 
 
     <I>
         <dialogue>
-            There was no room to refuse.
-
-            You hear a click, as a heavy weight clamps over your temples. The pain is so immense, it becomes hard to think.
-
-            “Welcome to the Time Enders Circus, the show that never ends.”
-
+            There was no room to refuse.&#xA;
+            &#xA;
+            You hear a click, as a heavy weight clamps over your temples. The pain is so immense, it becomes hard to think.&#xA;
+            &#xA;
+            “Welcome to the Time Enders Circus, the show that never ends.”&#xA;
+            &#xA;
             Everything disappears leaving you alone to drift into unconsciousness.
 
         </dialogue>

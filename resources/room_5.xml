@@ -2,21 +2,21 @@
     <start>
         <dialogue>
             The room is circular, with a door in each of the cardinal directions.
-
+            &#xA;
             It connects everything as the main hall.
-
+            &#xA;
             There should be an exit here, but nothing is anywhere to be seen. It's a concerning realization, but there is no time for that.
-
+            &#xA;
             For now you should prioritize removing your blindfold.
-
+            &#xA;
             To the west does sit a locked door, however. It seems to be another closet, perhaps it could be opened with a key.
-
+            &#xA;
             To the east sits the main room. The sounds of the show from earlier are gone, so you can only assume it ended.
-
+            &#xA;
             You can make out chatter from outside the circus’s walls so you can only hope the performers have left for now.
-
+            &#xA;
             If there is a key it must be in that room, so we’ll need to unlock it.
-
+            &#xA;
             Do you want to leave or try and unlock a door?
 
         </dialogue>
@@ -38,24 +38,24 @@
 
     <B>
         <dialogue>
-            The door is pretty old. With enough force you may be able to break it open.
-
-            You pull out the stake from before and smash it down onto the handle.
-
-            After a few hits it gives in.
-
-            It breaks the door's lock allowing you to slide the door open.
-
-            Sitting inside is a collection of broken parts.
-
-            This must be it, the place where the Marionette’s leg is held.
-
-            You shuffle through many different ones, letting the Crow inspect each, until you find what you can only assume is the right one.
-
-            Its coloration matches, which is the best you can hope for in this tense situation.
-
-            You retrieve the leg and exit.
-
+            The door is pretty old. With enough force you may be able to break it open.&#xA;
+            &#xA;
+            You pull out the stake from before and smash it down onto the handle.&#xA;
+            &#xA;
+            After a few hits it gives in.&#xA;
+            &#xA;
+            It breaks the door's lock allowing you to slide the door open.&#xA;
+            &#xA;
+            Sitting inside is a collection of broken parts.&#xA;
+            &#xA;
+            This must be it, the place where the Marionette’s leg is held.&#xA;
+            &#xA;
+            You shuffle through many different ones, letting the Crow inspect each, until you find what you can only assume is the right one.&#xA;
+            &#xA;
+            Its coloration matches, which is the best you can hope for in this tense situation.&#xA;
+            &#xA;
+            You retrieve the leg and exit.&#xA;
+            &#xA;
             What do you want to do next?
 
         </dialogue>
@@ -78,7 +78,7 @@
     <C>
         <dialogue>
             With a click of the key the door opens.
-
+            &#xA;
             Are you sure you want to enter the east door?
 
         </dialogue>

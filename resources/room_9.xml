@@ -1,22 +1,36 @@
 <resources>
     <start>
         <dialogue>
-            The room appears to be a backstage area for the main stage.
+            The room appears to be a backstage area for the main stage.&#xA;
+            &#xA;
+            You can faintly hear the sounds of an audience and performance, so you can only assume everyone is too busy on stage to worry about their glorified storage closet.&#xA;
+            &#xA;
+            It brings you some peace that you seem to be safe from the performers for now.&#xA;
+            &#xA;
+            Looking around the room a few items of note can be seen, but nothing to help you in your current situation.&#xA;
+            &#xA;
 
-            You can faintly hear the sounds of an audience and performance, so you can only assume everyone is too busy on stage to worry about their glorified storage closet.
 
-            It brings you some peace that you seem to be safe from the performers for now.
+        </dialogue>
+        <option>
+            <string>Next</string>
+            <target>A</target>
+        </option>
+    </start>
 
-            Looking around the room a few items of note can be seen, but nothing to help you in your current situation.
 
-            Items such as sound equipment and props for the show sit. Rings, ropes, pins, even a few magic trick items like cards lay around haphazardly.
 
-            There’s even a small desk in the corner, holding a mirror for last minute makeup checks.
+    <A>
+        <dialogue>
 
-            No keys or other items that could potentially fix your eyes.
-
-            You can only go forward or back.
-
+            Items such as sound equipment and props for the show sit. Rings, ropes, pins, even a few magic trick items like cards lay around haphazardly.&#xA;
+            &#xA;
+            There’s even a small desk in the corner, holding a mirror for last minute makeup checks.&#xA;
+            &#xA;
+            No keys or other items that could potentially fix your eyes.&#xA;
+            &#xA;
+            You can only go forward or back.&#xA;
+            &#xA;
             Which direction do you want to go?
 
         </dialogue>
@@ -24,7 +38,7 @@
             <string>Leave</string>
             <target>End</target>
         </option>
-    </start>
+    </A>
 
 
 </resources>
