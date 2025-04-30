@@ -52,8 +52,8 @@ suspend fun createInventoryView(stage: Container, onClose: () -> Unit): Containe
     val viewWidth = stage.width.toDouble()
     val viewHeight = stage.height.toDouble()
 
-    val panelWidth = (Inventory.SLOT_SIZE + Inventory.GRID_SPACING) * Inventory.GRID_COLS + Inventory.GRID_SPACING * 2.0
-    val panelHeight = (Inventory.SLOT_SIZE + Inventory.GRID_SPACING) * Inventory.GRID_ROWS + Inventory.GRID_SPACING * 2.0 + 40.0
+    val panelWidth = (Inventory.SLOT_SIZE + Inventory.GRID_SPACING) * Inventory.GRID_COLS + Inventory.GRID_SPACING
+    val panelHeight = (Inventory.SLOT_SIZE + Inventory.GRID_SPACING) * Inventory.GRID_ROWS + Inventory.GRID_SPACING
     val panelX = (viewWidth - panelWidth) / 2.0
     val panelY = (viewHeight - panelHeight) / 2.0
 
@@ -187,22 +187,11 @@ fun Container.createCollectibleItem(x: Double, y: Double, itemId: String, onColl
         }
 
         container {
-            /*
-            solidRect(itemWidth, itemHeight * 0.3, Colors["#222222"]) {
-                position(0, itemHeight * 0.7)
-                alpha = 0.7
-            }
-            */
             text(item.name, textSize = 14.0, fill = Colors.WHITE) {
                 position(itemWidth * 0.5, itemHeight * 0.05)
                 alignment = TextAlignment.CENTER
             }
-            /*
-            text("TAKE", textSize = 12.0, fill = Colors.YELLOW) {
-                position(itemWidth * 0.5, itemHeight * 0.2)
-                alignment = TextAlignment.CENTER
-            }
-            */
+
             position(0, itemHeight * 0.7)
         }
 
