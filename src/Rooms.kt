@@ -336,6 +336,7 @@ class RoomThree : RoomScene() {
 
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "West" to { sceneContainer.changeTo{ RoomFour() } },
+        "East" to { sceneContainer.changeTo{ RoomTwo() } },
     )
 }
 
@@ -406,11 +407,11 @@ class RoomSeven : RoomScene() {
     // Override the customInit method to position item next to "You see:" text
     override suspend fun SContainer.customInit() {
         // Add a collectible green potion to the room near the "You see:" text
-        createCollectibleItem(
+        activeItems = mutableMapOf("key" to createCollectibleItem(
             x = 400.0,
             y = 700.0,
             itemId = "key"
-        )
+        ))
     }
 
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
