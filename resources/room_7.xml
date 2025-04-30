@@ -46,9 +46,39 @@
         </dialogue>
         <option>
             <string>Next</string>
-            <target>End</target>
+            <target>C</target>
         </option>
     </B>
+
+
+    <C>
+        <dialogue>
+            Entering the room you see a key hanging on a hook in the corner.
+
+        </dialogue>
+        <option>
+            <string>Next</string>
+            <target>D</target>
+        </option>
+        <item>key</item>
+    </C>
+
+
+
+    <D>
+        <dialogue>
+            You grab the key.&#xA;
+            &#xA;
+            You should be able to enter the main room now.&#xA;
+            &#xA;
+            This should be your chance to unlock your binds.
+
+        </dialogue>
+        <option>
+            <string>Go back</string>
+            <target>start</target>
+        </option>
+    </D>
 
 
 </resources>
