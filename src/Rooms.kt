@@ -347,6 +347,7 @@ class RoomFour : RoomScene() {
     override val roomXmlString = "room_4.xml"
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "North" to { sceneContainer.changeTo{ RoomFive() } },
+        "East" to { sceneContainer.changeTo{ RoomThree() } },
     )
 }
 
@@ -398,10 +399,23 @@ class RoomSeven : RoomScene() {
         Add Description
     """.trimIndent()
     override val roomXmlString = "room_7.xml"
+
+    // Add room items
+    override val roomItems = listOf("Key")
+
+    // Override the customInit method to position item next to "You see:" text
+    override suspend fun SContainer.customInit() {
+        // Add a collectible green potion to the room near the "You see:" text
+        createCollectibleItem(
+            x = 400.0,
+            y = 700.0,
+            itemId = "key"
+        )
+    }
+
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
         "West" to { sceneContainer.changeTo{ RoomSix() } },
         "East" to { sceneContainer.changeTo{ RoomEight() } },
-        "South" to { sceneContainer.changeTo{ RoomThirteen() } }
     )
 }
 
@@ -442,37 +456,6 @@ class RoomTen : RoomScene() {
     )
 }
 
-
-class RoomThirteen : RoomScene() {
-    override val roomName = "Locked Room"
-    override var roomDescription = """
-        Add Description
-    """.trimIndent()
-
-    override val roomXmlString = "room_13.xml"
-
-
-    // Add room items
-    override val roomItems = listOf("Key")
-
-
-    // Override the customInit method to position item next to "You see:" text
-    override suspend fun SContainer.customInit() {
-        // Add a collectible green potion to the room near the "You see:" text
-        activeItems = mutableMapOf("key" to
-        createCollectibleItem(
-            x = 400.0,
-            y = 700.0,
-            itemId = "key"
-        ))
-    }
-
-    override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
-        "North" to { sceneContainer.changeTo{ RoomSeven() } },
-    )
-
-
-}
 
 
 class RoomE : RoomScene() {

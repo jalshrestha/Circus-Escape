@@ -1,21 +1,21 @@
 <resources>
     <start>
         <dialogue>
-            The room is circular, with a door in each of the cardinal directions.
+            The room is circular, with a door in each of the cardinal directions.&#xA;
             &#xA;
-            It connects everything as the main hall.
+            It connects everything as the main hall.&#xA;
             &#xA;
-            There should be an exit here, but nothing is anywhere to be seen. It's a concerning realization, but there is no time for that.
+            There should be an exit here, but nothing is anywhere to be seen. It's a concerning realization, but there is no time for that.&#xA;
             &#xA;
-            For now you should prioritize removing your blindfold.
+            For now you should prioritize removing your blindfold.&#xA;
             &#xA;
-            To the west does sit a locked door, however. It seems to be another closet, perhaps it could be opened with a key.
+            To the west does sit a locked door, however. It seems to be another closet, perhaps it could be opened with a key.&#xA;
             &#xA;
-            To the east sits the main room. The sounds of the show from earlier are gone, so you can only assume it ended.
+            To the east sits the main room. The sounds of the show from earlier are gone, so you can only assume it ended.&#xA;
             &#xA;
-            You can make out chatter from outside the circus’s walls so you can only hope the performers have left for now.
+            You can make out chatter from outside the circus’s walls so you can only hope the performers have left for now.&#xA;
             &#xA;
-            If there is a key it must be in that room, so we’ll need to unlock it.
+            If there is a key it must be in that room, so we’ll need to unlock it.&#xA;
             &#xA;
             Do you want to leave or try and unlock a door?
 
@@ -31,6 +31,9 @@
         <option>
             <string>Unlock East Door</string>
             <target>C</target>
+            <lock>
+                <inv_id>key</inv_id>
+            </lock>
         </option>
     </start>
 
@@ -77,7 +80,7 @@
 
     <C>
         <dialogue>
-            With a click of the key the door opens.
+            With a click of the key the door opens.&#xA;
             &#xA;
             Are you sure you want to enter the east door?
 
