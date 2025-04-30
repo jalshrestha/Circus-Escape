@@ -108,7 +108,7 @@ class GameScene : Scene() {
             align = TextAlignment.TOP_LEFT
         ) {
             position(50, 10)
-            addFixedUpdater(120.timesPerSecond)
+            addFixedUpdater(80.timesPerSecond)
             {
                 introDialogue.addTime()
                 storyText?.plainText = introDialogue.getPartialText()
