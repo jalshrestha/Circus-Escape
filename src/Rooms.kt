@@ -364,11 +364,12 @@ class RoomFive : RoomScene() {
     // Override customInit to add the hammer collectible near the "You see:" text
     override suspend fun SContainer.customInit() {
         // Add a collectible hammer to the room
+        activeItems = mutableMapOf("leg" to
         createCollectibleItem(
             x = 400.0,
             y = 700.0,
-            itemId = "Leg"
-        )
+            itemId = "leg"
+        ))
     }
     
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
@@ -456,6 +457,7 @@ class RoomTen : RoomScene() {
 }
 
 
+
 class RoomE : RoomScene() {
     override val roomName = "Cage"
     override var roomDescription = """
@@ -470,11 +472,11 @@ class RoomE : RoomScene() {
     // Override the customInit method to position item next to "You see:" text
     override suspend fun SContainer.customInit() {
         // Add a collectible green potion to the room near the "You see:" text
-        createCollectibleItem(
+        activeItems = mutableMapOf("marionette" to createCollectibleItem(
             x = 400.0,
             y = 700.0,
             itemId = "marionette"
-        )
+        ))
     }
 
     override fun getRoomExits(): Map<String, suspend () -> Unit> = mapOf(
