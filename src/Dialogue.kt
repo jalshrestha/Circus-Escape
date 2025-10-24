@@ -1,3 +1,12 @@
+/**
+ * Dialogue System for Circus Escape
+ * 
+ * Handles XML-based dialogue parsing, text progression, and choice management.
+ * Supports branching conversations, item rewards, and flag-based conditions.
+ * 
+ * @author Group Project Orange
+ * @version 1.0.0
+ */
 import korlibs.io.file.std.*
 import korlibs.io.serialization.xml.*
 import korlibs.time.*

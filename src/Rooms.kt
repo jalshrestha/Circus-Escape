@@ -1,4 +1,12 @@
-//package edu.nku.groupapp
+/**
+ * Room System for Circus Escape
+ * 
+ * Defines all game rooms, their connections, items, and interactive elements.
+ * Each room is a scene with dialogue, items, and navigation options.
+ * 
+ * @author Group Project Orange
+ * @version 1.0.0
+ */
 
 import korlibs.korge.ui.*
 import korlibs.korge.view.*

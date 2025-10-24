@@ -1,4 +1,12 @@
-//package edu.nku.groupapp
+/**
+ * Circus Escape - Main Game Entry Point
+ * 
+ * A dark, atmospheric text-based adventure game where players must escape
+ * from the mysterious "Time Enders Circus" through exploration and puzzle-solving.
+ * 
+ * @author Group Project Orange
+ * @version 1.0.0
+ */
 import korlibs.image.bitmap.*
 import korlibs.time.*
 import korlibs.korge.*
@@ -15,36 +23,51 @@ import korlibs.korge.view.onClick
 import korlibs.math.geom.*
 import korlibs.math.interpolation.*
 
+/**
+ * Main entry point for the Circus Escape game
+ * Initializes the game window and starts with the title scene
+ */
 suspend fun main() = Korge(
     windowSize = Size(600, 1200),
     virtualSize = Size(600, 800),
-    backgroundColor = Colors["#2b2b2b"],
+    backgroundColor = Colors["#2b2b2b"], // Dark background for atmospheric feel
     scaleAnchor = Anchor.MIDDLE_CENTER,
     scaleMode = ScaleMode.SHOW_ALL,
-    clipBorders = false) {
+    clipBorders = false
+) {
     val sceneContainer = sceneContainer()
     sceneContainer.changeTo { TitleScene() }
 }
 
+/**
+ * Title scene displayed when the game starts
+ * Shows the game logo and start button
+ */
 class TitleScene : Scene() {
     override suspend fun SContainer.sceneMain() {
-        // Game title
-        image(resourcesVfs["TEClogo.png"].readBitmap())
-        {
+        // Game logo display
+        image(resourcesVfs["TEClogo.png"].readBitmap()) {
             size(views.virtualWidth * 5/6, size.width /4)
-            position(views.virtualWidth * 1/12,views.virtualHeight * 1/10)
+            position(views.virtualWidth * 1/12, views.virtualHeight * 1/10)
             anchor = Anchor.TOP_LEFT
             visible = true
-            alpha = .6
+            alpha = 0.6f // Semi-transparent for atmospheric effect
         }
 
         // Start game button
         dynamicButton("START GAME") {
-            position((views.virtualWidth / 2) - (size.width /2), (views.virtualHeight / 10) * 9 )
+            position((views.virtualWidth / 2) - (size.width / 2), (views.virtualHeight / 10) * 8)
             onClick {
-                sceneContainer.changeTo{ GameScene() }
+                sceneContainer.changeTo { GameScene() }
             }
-
+        }
+        
+        // Credits button
+        dynamicButton("CREDITS") {
+            position((views.virtualWidth / 2) - (size.width / 2), (views.virtualHeight / 10) * 9)
+            onClick {
+                sceneContainer.changeTo { CreditsScene() }
+            }
         }
     }
 }

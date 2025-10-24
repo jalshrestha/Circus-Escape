@@ -1,3 +1,12 @@
+/**
+ * Custom UI Components for Circus Escape
+ * 
+ * Provides enhanced UI components including dynamic buttons and visual effects
+ * for the game's interface.
+ * 
+ * @author Group Project Orange
+ * @version 1.0.0
+ */
 import korlibs.korge.ui.*
 import korlibs.korge.view.*
 import korlibs.image.color.*

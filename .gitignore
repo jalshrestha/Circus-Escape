@@ -1,17 +1,32 @@
+# Gradle
 /.gradle
-/.idea
-/.kotlin
-/.korge
 /build
 /modules
 /bundles
 /deps
+
+# IDE
+/.idea
 *.iml
 *.hprof
 *.log
-korge.keystore
-local.properties
-src/main/*
-.DS_Store
 
+# KorGE
+/.kotlin
+/.korge
+korge.keystore
+
+# Android
+local.properties
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Game specific
 null.socket
+savegame.json
+
+# Temporary files
+*.tmp
+*.temp
